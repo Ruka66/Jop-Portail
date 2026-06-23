@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentBridge — Find Your Next Opportunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0A0F2C;
+      --navy2:  #111827;
+      --blue:   #2563EB;
+      --blue-l: #3B82F6;
+      --blue-xl:#EFF6FF;
+      --amber:  #F59E0B;
+      --amber-l:#FEF3C7;
+      --white:  #F8FAFF;
+      --slate:  #64748B;
+      --slate-l:#CBD5E1;
+      --border: #E2E8F0;
+      --card:   #FFFFFF;
+      --r:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,15,44,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .logo-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .nav-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.25rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span em { color: var(--amber); font-style: normal; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta {
+      display: flex; gap: 0.75rem; align-items: center;
+    }
+    .btn-outline-nav {
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-outline-nav:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+
+    .btn-primary-nav {
+      padding: 0.45rem 1.25rem;
+      background: var(--blue);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary-nav:hover { background: var(--blue-l); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 5% 80px;
+      gap: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background decoration */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+      bottom: 0; left: 10%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-left { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 100px;
+      padding: 6px 14px;
+      color: var(--blue-l);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--blue-l); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title .accent { color: var(--amber); }
+    .hero-title .underline-blue {
+      position: relative; display: inline-block;
+    }
+    .hero-title .underline-blue::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 4px;
+      background: var(--blue);
+      border-radius: 2px;
+      opacity: 0.7;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.6);
+      font-size: 1.05rem;
+      font-weight: 400;
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+      line-height: 1.7;
+    }
+
+    /* Search bar */
+    .hero-search {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      max-width: 520px;
+      margin-bottom: 1.8rem;
+    }
+    .search-group {
+      flex: 1;
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 14px;
+    }
+    .search-group svg { width: 16px; height: 16px; opacity: 0.45; flex-shrink: 0; }
+    .search-group input {
+      background: none; border: none; outline: none;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .search-group input::placeholder { color: rgba(255,255,255,0.35); }
+    .search-divider {
+      width: 1px; background: rgba(255,255,255,0.1); margin: 8px 0;
+    }
+    .btn-search {
+      background: var(--blue);
+      color: #fff;
+      border: none; cursor: pointer;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-search:hover { background: var(--blue-l); transform: translateY(-1px); }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center;
+    }
+    .hero-tags span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      font-weight: 500;
+    }
+    .tag-pill {
+      padding: 4px 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .tag-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue-l);
+      background: rgba(37,99,235,0.1);
+    }
+
+    /* Hero Right — Live Card Demo */
+    .hero-right {
+      display: flex; flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      position: relative; z-index: 2;
+    }
+
+    .float-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      width: 100%;
+      max-width: 400px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .float-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37,99,235,0.5);
+    }
+    .float-card.featured {
+      border-color: rgba(245,158,11,0.4);
+      background: rgba(245,158,11,0.04);
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .float-card.featured:hover { animation-play-state: paused; }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .card-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+    .company-info { display: flex; align-items: center; gap: 10px; }
+    .company-logo {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+    }
+    .logo-g { background: #e8f0fe; color: #1a73e8; }
+    .logo-s { background: #fce8e6; color: #ea4335; }
+    .logo-m { background: #e6f4ea; color: #34a853; }
+
+    .company-meta h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .company-meta p {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 2px;
+    }
+
+    .card-badge-new {
+      padding: 3px 10px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 100px;
+      color: var(--amber);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .card-badge-active {
+      padding: 3px 10px;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 100px;
+      color: var(--blue-l);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.65rem;
+      line-height: 1.3;
+    }
+
+    .card-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 1rem;
+    }
+    .ctag {
+      padding: 3px 10px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 6px;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .card-bottom {
+      display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .card-salary {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card-salary small {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+    }
+    .btn-apply-sm {
+      padding: 6px 16px;
+      background: var(--blue);
+      border: none; border-radius: 8px;
+      color: #fff; font-size: 0.8rem;
+      font-weight: 600; font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-apply-sm:hover { background: var(--blue-l); }
+
+    .hero-apply-btn {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #2563EB;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .hero-apply-btn:hover { background: #3B82F6; }
+
+    /* Floating stat badges */
+    .stat-badge {
+      position: absolute;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 10px;
+      pointer-events: none;
+    }
+    .stat-badge.top-left { top: 10px; left: -30px; }
+    .stat-badge.bottom-right { bottom: 10px; right: -20px; }
+
+    .stat-badge-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stat-badge-icon svg { width: 18px; height: 18px; }
+    .sbi-blue { background: rgba(37,99,235,0.2); }
+    .sbi-green { background: rgba(16,185,129,0.2); }
+
+    .stat-badge-text strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat-badge-text span {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1.8rem 5%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 0.5rem 1rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-num span { color: var(--blue); }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--blue);
+      border-radius: 1px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      color: var(--slate);
+      font-size: 0.98rem;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .section-head {
+      display: flex; justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+    }
+    .view-all {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: gap 0.2s;
+    }
+    .view-all:hover { gap: 9px; }
+
+    /* ─── FEATURED JOBS ─── */
+    .jobs-section { background: #fff; }
+
+    .jobs-filter {
+      display: flex; gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: 6px 18px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .job-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+      cursor: pointer;
+      position: relative;
+    }
+    .job-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+      transform: translateY(-3px);
+      border-color: var(--blue);
+    }
+
+    .job-card-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .jc-logo {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .jc-l1 { background: #e8f0fe; color: #1a73e8; }
+    .jc-l2 { background: #fce8e6; color: #ea4335; }
+    .jc-l3 { background: #f3e8fd; color: #8b5cf6; }
+    .jc-l4 { background: #e6f4ea; color: #16a34a; }
+    .jc-l5 { background: #fff3e0; color: #f59e0b; }
+    .jc-l6 { background: #fce4ec; color: #e91e63; }
+
+    .jc-save {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+      flex-shrink: 0;
+    }
+    .jc-save:hover { border-color: var(--blue); background: var(--blue-xl); }
+    .jc-save svg { width: 15px; height: 15px; stroke: var(--slate); }
+    .jc-save:hover svg { stroke: var(--blue); }
+
+    .jc-company {
+      font-size: 0.8rem;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .jc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .jc-meta {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .jc-meta-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+    .jc-meta-item svg { width: 13px; height: 13px; opacity: 0.65; }
+
+    .jc-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 1.1rem;
+    }
+    .jc-tag {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .jc-tag.blue { background: var(--blue-xl); color: var(--blue); }
+    .jc-tag.gray { background: #f1f5f9; color: var(--slate); }
+    .jc-tag.green { background: #f0fdf4; color: #16a34a; }
+    .jc-tag.purple { background: #f5f3ff; color: #7c3aed; }
+
+    .jc-footer {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .jc-salary {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .jc-salary small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 400;
+      color: var(--slate);
+    }
+    .jc-time {
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+    .btn-apply {
+      padding: 7px 18px;
+      background: var(--navy);
+      color: #fff;
+      border: none; border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-apply:hover { background: var(--blue); }
+
+    /* Featured badge */
+    .job-card.featured-card {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, #fffbf0 0%, #fff 60%);
+    }
+    .featured-tag {
+      position: absolute; top: -1px; right: 18px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 0 0 8px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── CATEGORIES ─── */
+    .categories-section { background: var(--white); }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .cat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-decoration: none;
+      display: block;
+    }
+    .cat-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 8px 30px rgba(37,99,235,0.1);
+      transform: translateY(-2px);
+    }
+    .cat-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.9rem;
+      font-size: 1.5rem;
+      transition: transform 0.2s;
+    }
+    .cat-card:hover .cat-icon { transform: scale(1.1); }
+    .cat-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .cat-count {
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .hiw-section { background: var(--navy); }
+    .hiw-section .section-label { color: var(--amber); }
+    .hiw-section .section-label::before { background: var(--amber); }
+    .hiw-section .section-title { color: #fff; }
+    .hiw-section .section-sub { color: rgba(255,255,255,0.55); max-width: 100%; }
+
+    .hiw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .hiw-card {
+      position: relative;
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      transition: border-color 0.3s;
+    }
+    .hiw-card:hover { border-color: rgba(37,99,235,0.4); }
+
+    .hiw-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+    }
+
+    .hiw-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(37,99,235,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .hiw-icon svg { width: 24px; height: 24px; stroke: var(--blue-l); }
+
+    .hiw-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    .hiw-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* Arrow connector */
+    .hiw-grid .hiw-card:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.15);
+      font-size: 1.5rem;
+      z-index: 1;
+    }
+
+    /* ─── COMPANIES ─── */
+    .companies-section { background: #fff; padding: 50px 5%; }
+    .companies-label {
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .companies-row {
+      display: flex; flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .co-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--slate-l);
+      letter-spacing: -0.02em;
+      transition: color 0.2s;
+      cursor: default;
+    }
+    .co-logo:hover { color: var(--navy); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testi-section { background: var(--white); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .testi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .testi-quote {
+      font-size: 1.5rem;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .testi-text {
+      font-size: 0.88rem;
+      color: var(--slate);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+
+    .testi-author {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .av1 { background: #e8f0fe; color: #1a73e8; }
+    .av2 { background: #fce8e6; color: #ea4335; }
+    .av3 { background: #f3e8fd; color: #8b5cf6; }
+
+    .testi-author-info strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .testi-author-info span {
+      font-size: 0.75rem;
+      color: var(--slate);
+    }
+
+    .testi-stars {
+      display: flex; gap: 2px;
+      margin-bottom: 0.85rem;
+    }
+    .star { color: var(--amber); font-size: 0.85rem; }
+
+    /* ─── CTA BANNER ─── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%);
+      padding: 80px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      top: -200px; left: -100px;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      bottom: -100px; right: -50px;
+    }
+    .cta-section > * { position: relative; z-index: 1; }
+
+    .cta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .cta-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    .cta-btns {
+      display: flex; gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      padding: 0.85rem 2rem;
+      background: #fff;
+      color: var(--blue);
+      border: none; border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .btn-outline-white {
+      padding: 0.85rem 2rem;
+      border: 2px solid rgba(255,255,255,0.5);
+      background: transparent;
+      color: #fff;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy2);
+      color: rgba(255,255,255,0.6);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 260px;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-social {
+      display: flex; gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .social-btn {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--blue); background: rgba(37,99,235,0.15); }
+    .social-btn svg { width: 15px; height: 15px; fill: rgba(255,255,255,0.5); }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom-links {
+      display: flex; gap: 1.5rem;
+    }
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 100px; }
+      .hero-right { display: none; }
+      .stats-bar { grid-template-columns: repeat(2,1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .hiw-grid { grid-template-columns: 1fr; }
+      .hiw-card::after { display: none; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 55px 5%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .jobs-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span>Talent<em>Bridge</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="jobs.html">Find Jobs</a></li>
+      <li><a href="companies.html">Companies</a></li>
+      <li><a href="candidates.html">Candidates</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="btn-outline-nav">Sign In</a>
+      <a href="register.html" class="btn-primary-nav">Post a Job</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span></span> 2,400+ New Jobs Added This Week
+      </div>
+      <h1 class="hero-title">
+        Find Your <span class="underline-blue">Dream Job</span><br/>
+        With <span class="accent">TalentBridge</span>
+      </h1>
+      <p class="hero-sub">
+        Connect with top companies hiring right now. Browse thousands of curated job listings across tech, design, finance, and more — all in one place.
+      </p>
+      <div class="hero-search">
+        <div class="search-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fff"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Job title, keywords..." />
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-group">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fff"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input type="text" placeholder="City or remote" />
+        </div>
+        <button class="btn-search">Search Jobs</button>
+      </div>
+      <div class="hero-tags">
+        <span>Popular:</span>
+        <a href="jobs.html" class="tag-pill">Remote</a>
+        <a href="jobs.html" class="tag-pill">UI/UX Design</a>
+        <a href="jobs.html" class="tag-pill">Full Stack</a>
+        <a href="jobs.html" class="tag-pill">Product Manager</a>
+        <a href="jobs.html" class="tag-pill">Data Science</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Floating stat badge top-left -->
+      <div class="stat-badge top-left">
+        <div class="stat-badge-icon sbi-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="stat-badge-text">
+          <strong>3,200+</strong>
+          <span>Active Listings</span>
+        </div>
+      </div>
+
+      <!-- Featured card -->
+      <div class="float-card featured">
+        <div class="card-top">
+          <div class="company-info">
+            <div class="company-logo logo-g">G</div>
+            <div class="company-meta">
+              <h4>Google</h4>
+              <p>Mountain View, CA · Remote OK</p>
+            </div>
+          </div>
+          <div class="card-badge-new">Featured</div>
+        </div>
+        <div class="card-title">Senior Product Designer</div>
+        <div class="card-tags">
+          <span class="ctag">Full-time</span>
+          <span class="ctag">Figma</span>
+          <span class="ctag">Design Systems</span>
+          <span class="ctag">Remote</span>
+        </div>
+        <div class="card-bottom">
+          <div class="card-salary">$140k – $180k <small>/yr</small></div>
+          <a href="job-detail.html" class="hero-apply-btn">Apply Now →</a>
+        </div>
+      </div>
+
+      <!-- Secondary cards -->
+      <div class="float-card" style="animation-delay:1s">
+        <div class="card-top">
+          <div class="company-info">
+            <div class="company-logo logo-s">Sp</div>
+            <div class="company-meta">
+              <h4>Spotify</h4>
+              <p>New York, NY</p>
+            </div>
+          </div>
+          <div class="card-badge-active">Hiring</div>
+        </div>
+        <div class="card-title">Backend Engineer — Platform</div>
+        <div class="card-tags">
+          <span class="ctag">Golang</span>
+          <span class="ctag">Kubernetes</span>
+          <span class="ctag">AWS</span>
+        </div>
+        <div class="card-bottom">
+          <div class="card-salary">$120k – $160k <small>/yr</small></div>
+          <button class="btn-apply-sm">Apply →</button>
+        </div>
+      </div>
+
+      <!-- Floating stat badge bottom-right -->
+      <div class="stat-badge bottom-right">
+        <div class="stat-badge-icon sbi-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="stat-badge-text">
+          <strong>94%</strong>
+          <span>Placement Rate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS BAR ─── -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">48<span>K+</span></div>
+      <div class="stat-label">Jobs Available</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12<span>K+</span></div>
+      <div class="stat-label">Companies Hiring</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">280<span>K+</span></div>
+      <div class="stat-label">Candidates Placed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Satisfaction Rate</div>
+    </div>
+  </div>
+
+  <!-- ─── TRUSTED BY ─── -->
+  <div class="companies-section">
+    <p class="companies-label">Trusted by world-class companies</p>
+    <div class="companies-row">
+      <span class="co-logo">Google</span>
+      <span class="co-logo">Spotify</span>
+      <span class="co-logo">Airbnb</span>
+      <span class="co-logo">Stripe</span>
+      <span class="co-logo">Notion</span>
+      <span class="co-logo">Figma</span>
+      <span class="co-logo">Linear</span>
+      <span class="co-logo">Vercel</span>
+    </div>
+  </div>
+
+  <!-- ─── FEATURED JOBS ─── -->
+  <section class="jobs-section">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Opportunities</div>
+        <h2 class="section-title">Featured Job Listings</h2>
+        <p class="section-sub">Hand-picked roles from top employers — updated daily.</p>
+      </div>
+      <a href="jobs.html" class="view-all">View All Jobs →</a>
+    </div>
+
+    <div class="jobs-filter">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Remote</button>
+      <button class="filter-btn">Full-time</button>
+      <button class="filter-btn">Part-time</button>
+      <button class="filter-btn">Contract</button>
+      <button class="filter-btn">Internship</button>
+    </div>
+
+    <div class="jobs-grid">
+
+      <!-- Card 1 (Featured) -->
+      <div class="job-card featured-card">
+        <span class="featured-tag">⭐ Featured</span>
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l1">G</div>
+            <div>
+              <div class="jc-company">Google · Mountain View</div>
+              <h3 class="jc-title">Senior Product Designer</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 days ago</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote OK</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">Figma</span>
+          <span class="jc-tag blue">Design Systems</span>
+          <span class="jc-tag green">Remote</span>
+          <span class="jc-tag gray">UX Research</span>
+        </div>
+        <div class="jc-footer">
+          <div>
+            <div class="jc-salary">$140k – $180k <small>/yr</small></div>
+          </div>
+          <a href="job-detail.html" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l3">Sp</div>
+            <div>
+              <div class="jc-company">Spotify · New York</div>
+              <h3 class="jc-title">Backend Engineer — Platform</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1 day ago</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">Golang</span>
+          <span class="jc-tag blue">Kubernetes</span>
+          <span class="jc-tag gray">AWS</span>
+          <span class="jc-tag purple">Microservices</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$120k – $160k <small>/yr</small></div>
+          <a href="job-detail.html" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l4">St</div>
+            <div>
+              <div class="jc-company">Stripe · San Francisco</div>
+              <h3 class="jc-title">Product Manager — Payments</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 days ago</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">Fintech</span>
+          <span class="jc-tag blue">B2B SaaS</span>
+          <span class="jc-tag gray">SQL</span>
+          <span class="jc-tag green">Hybrid</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$130k – $165k <small>/yr</small></div>
+          <a href="job-detail.html" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l2">Nb</div>
+            <div>
+              <div class="jc-company">Notion · Remote</div>
+              <h3 class="jc-title">Full Stack Engineer</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Today</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>100% Remote</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">React</span>
+          <span class="jc-tag blue">Node.js</span>
+          <span class="jc-tag purple">TypeScript</span>
+          <span class="jc-tag green">Remote</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$110k – $150k <small>/yr</small></div>
+          <a href="job-detail.html" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l5">Ab</div>
+            <div>
+              <div class="jc-company">Airbnb · Seattle</div>
+              <h3 class="jc-title">Data Scientist — Growth</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4 days ago</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">Python</span>
+          <span class="jc-tag blue">SQL</span>
+          <span class="jc-tag gray">dbt</span>
+          <span class="jc-tag purple">ML</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$125k – $155k <small>/yr</small></div>
+          <a href="job-detail.html" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l6">Li</div>
+            <div>
+              <div class="jc-company">Linear · Remote</div>
+              <h3 class="jc-title">Frontend Engineer — Design Eng</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 days ago</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>100% Remote</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">React</span>
+          <span class="jc-tag purple">CSS/Animation</span>
+          <span class="jc-tag green">Remote</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$115k – $145k <small>/yr</small></div>
+          <a href="job-detail.html" class="btn-apply">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CATEGORIES ─── -->
+  <section class="categories-section">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Browse</div>
+        <h2 class="section-title">Explore by Category</h2>
+        <p class="section-sub">Discover opportunities across every industry and discipline.</p>
+      </div>
+      <a href="jobs.html" class="view-all">All Categories →</a>
+    </div>
+    <div class="categories-grid">
+      <a href="software-engineering.html" class="cat-card">
+        <div class="cat-icon" style="background:#eff6ff;">💻</div>
+        <div class="cat-name">Software Engineering</div>
+        <div class="cat-count">8,240 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#fdf4ff;">🎨</div>
+        <div class="cat-name">Design & UX</div>
+        <div class="cat-count">3,150 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#f0fdf4;">📊</div>
+        <div class="cat-name">Data & Analytics</div>
+        <div class="cat-count">4,620 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#fff7ed;">📣</div>
+        <div class="cat-name">Marketing</div>
+        <div class="cat-count">2,890 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#fef2f2;">💰</div>
+        <div class="cat-name">Finance & Accounting</div>
+        <div class="cat-count">1,940 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#eff6ff;">🧠</div>
+        <div class="cat-name">AI & Machine Learning</div>
+        <div class="cat-count">2,310 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#f0fdf4;">🛡️</div>
+        <div class="cat-name">Cybersecurity</div>
+        <div class="cat-count">1,480 open roles</div>
+      </a>
+      <a href="jobs.html" class="cat-card">
+        <div class="cat-icon" style="background:#fdf4ff;">📋</div>
+        <div class="cat-name">Product Management</div>
+        <div class="cat-count">2,050 open roles</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="hiw-section" id="how-it-works">
+    <div style="text-align:center; margin-bottom:0.5rem;">
+      <div class="section-label" style="justify-content:center;">Process</div>
+      <h2 class="section-title" style="color:#fff;">How TalentBridge Works</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.5);margin:0.6rem auto 0;text-align:center;">
+        Three simple steps to land the job you deserve — or hire the talent you need.
+      </p>
+    </div>
+    <div class="hiw-grid">
+      <div class="hiw-card">
+        <div class="hiw-number">01</div>
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="hiw-title">Create Your Profile</div>
+        <div class="hiw-desc">Sign up in minutes. Add your skills, experience, and the kind of role you're looking for. Your profile does the heavy lifting.</div>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-number">02</div>
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <div class="hiw-title">Discover Matching Jobs</div>
+        <div class="hiw-desc">Our smart matching engine surfaces the most relevant opportunities for your skills, location preference, and salary expectations.</div>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-number">03</div>
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="hiw-title">Apply & Get Hired</div>
+        <div class="hiw-desc">One-click apply to any role. Track all your applications in a central dashboard and get notified the moment employers respond.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="testi-section">
+    <div class="section-head">
+      <div>
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">What Our Users Say</h2>
+        <p class="section-sub">Real stories from candidates and employers who found their perfect match.</p>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I applied to 3 jobs on TalentBridge and had two interviews within a week. Landed a Senior Engineer role at a startup I actually care about. The quality of listings here is unmatched.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av1">JK</div>
+          <div class="testi-author-info">
+            <strong>James K.</strong>
+            <span>Senior Engineer @ Vercel</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">As a hiring manager, I've posted on five different platforms. TalentBridge brought us the highest quality applicants by far. We filled a hard-to-hire data role in under two weeks.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av2">SP</div>
+          <div class="testi-author-info">
+            <strong>Sarah P.</strong>
+            <span>Head of Talent @ Stripe</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">After 6 months of searching, TalentBridge matched me with a remote UX role that ticked every box. The application tracking dashboard alone saved me hours every week.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av3">AM</div>
+          <div class="testi-author-info">
+            <strong>Aisha M.</strong>
+            <span>Lead Designer @ Figma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA BANNER ─── -->
+  <section class="cta-section">
+    <h2 class="cta-title">Ready to Make Your Next Move?</h2>
+    <p class="cta-sub">Join 280,000+ professionals who found their next opportunity on TalentBridge.</p>
+    <div class="cta-btns">
+      <a href="jobs.html" class="btn-white">Browse All Jobs</a>
+      <a href="register.html" class="btn-outline-white">Post a Job Free</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="text-decoration:none;">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;width:20px;height:20px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;">Talent<em style="color:var(--amber);font-style:normal;">Bridge</em></span>
+        </a>
+        <p>Connecting ambitious talent with world-class companies. Your next opportunity is just one click away.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" title="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-btn" title="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>For Job Seekers</h4>
+        <ul>
+          <li><a href="jobs.html">Browse Jobs</a></li>
+          <li><a href="companies.html">Companies</a></li>
+          <li><a href="#">Career Advice</a></li>
+          <li><a href="#">Resume Builder</a></li>
+          <li><a href="#">Salary Explorer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Employers</h4>
+        <ul>
+          <li><a href="#">Post a Job</a></li>
+          <li><a href="candidates.html">Browse Talent</a></li>
+          <li><a href="#">Pricing Plans</a></li>
+          <li><a href="#">Hiring Solutions</a></li>
+          <li><a href="#">Employer Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Ego TECHworld projects. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Save job toggle
+    document.querySelectorAll('.jc-save').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const svg = btn.querySelector('svg');
+        const saved = btn.dataset.saved === 'true';
+        btn.dataset.saved = !saved;
+        svg.style.fill = !saved ? '#2563EB' : 'none';
+        svg.style.stroke = !saved ? '#2563EB' : 'currentColor';
+      });
+    });
+
+    // Sticky nav shadow
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      nav.style.boxShadow = window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+    });
+  </script>
+</body>
+</html>

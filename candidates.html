@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Candidates — TalentBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#0A0F2C; --navy2:#111827; --blue:#2563EB; --blue-l:#3B82F6;
+      --blue-xl:#EFF6FF; --amber:#F59E0B; --white:#F8FAFF;
+      --slate:#64748B; --slate-l:#CBD5E1; --border:#E2E8F0; --card:#FFFFFF;
+      --green:#16a34a; --green-l:#f0fdf4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(10,15,44,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.07); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo .logo-icon { width:36px; height:36px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .nav-logo .logo-icon svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2; }
+    .nav-logo span { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:#fff; letter-spacing:-0.02em; }
+    .nav-logo span em { color:var(--amber); font-style:normal; }
+    .nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.88rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:#fff; }
+    .nav-links a.active { color:var(--amber); }
+    .nav-cta { display:flex; gap:0.75rem; align-items:center; }
+    .btn-outline-nav { padding:0.45rem 1.1rem; border:1px solid rgba(255,255,255,0.25); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:500; transition:all 0.2s; }
+    .btn-outline-nav:hover { border-color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.06); }
+    .btn-primary-nav { padding:0.45rem 1.25rem; background:var(--blue); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:600; transition:background 0.2s; }
+    .btn-primary-nav:hover { background:var(--blue-l); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { background:var(--navy); padding:100px 5% 60px; position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(37,99,235,0.15) 0%,transparent 70%); top:-200px; right:-100px; pointer-events:none; }
+    .page-hero::after { content:''; position:absolute; width:350px; height:350px; border-radius:50%; background:radial-gradient(circle,rgba(245,158,11,0.08) 0%,transparent 70%); bottom:-80px; left:5%; pointer-events:none; }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:0.79rem; color:rgba(255,255,255,0.4); margin-bottom:1.5rem; position:relative; z-index:2; flex-wrap:wrap; }
+    .breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.2s; }
+    .breadcrumb a:hover { color:rgba(255,255,255,0.75); }
+    .breadcrumb .sep { color:rgba(255,255,255,0.2); }
+    .hero-inner { position:relative; z-index:2; }
+    .page-hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:800; color:#fff; letter-spacing:-0.03em; line-height:1.15; margin-bottom:0.75rem; }
+    .page-hero h1 span { color:var(--amber); }
+    .page-hero > .hero-inner > p { color:rgba(255,255,255,0.5); font-size:1rem; margin-bottom:2rem; max-width:560px; }
+    .page-hero > .hero-inner > p strong { color:rgba(255,255,255,0.85); }
+
+    /* Recruiter tabs */
+    .recruiter-tabs { display:flex; gap:10px; margin-bottom:1.75rem; flex-wrap:wrap; }
+    .rec-tab { padding:8px 20px; border:1px solid rgba(255,255,255,0.15); border-radius:100px; color:rgba(255,255,255,0.6); font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.2s; background:none; font-family:'Inter',sans-serif; display:flex; align-items:center; gap:7px; }
+    .rec-tab svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; }
+    .rec-tab:hover { border-color:rgba(255,255,255,0.4); color:#fff; }
+    .rec-tab.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+
+    /* Hero search */
+    .hero-search { display:flex; gap:8px; max-width:680px; }
+    .hsi { flex:1; display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:0 16px; }
+    .hsi svg { width:15px; height:15px; fill:none; stroke:rgba(255,255,255,0.4); stroke-width:2; flex-shrink:0; }
+    .hsi input { background:none; border:none; outline:none; color:#fff; font-family:'Inter',sans-serif; font-size:0.9rem; width:100%; padding:0.8rem 0; }
+    .hsi input::placeholder { color:rgba(255,255,255,0.3); }
+    .hsi-divider { width:1px; background:rgba(255,255,255,0.1); height:20px; flex-shrink:0; }
+    .btn-hero-search { padding:0.8rem 1.6rem; background:var(--blue); color:#fff; border:none; border-radius:12px; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:700; cursor:pointer; transition:background 0.2s; white-space:nowrap; }
+    .btn-hero-search:hover { background:var(--blue-l); }
+
+    /* Skill quick pills */
+    .skill-quick { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.4rem; align-items:center; }
+    .sq-label { font-size:0.78rem; color:rgba(255,255,255,0.35); font-weight:500; }
+    .sq-pill { padding:5px 14px; border:1px solid rgba(255,255,255,0.12); border-radius:100px; color:rgba(255,255,255,0.55); font-size:0.78rem; font-weight:500; cursor:pointer; transition:all 0.2s; background:none; font-family:'Inter',sans-serif; }
+    .sq-pill:hover { border-color:rgba(37,99,235,0.5); color:#fff; background:rgba(37,99,235,0.15); }
+
+    /* ── STATS STRIP ── */
+    .stats-strip { background:#fff; border-bottom:1px solid var(--border); padding:1.5rem 5%; display:grid; grid-template-columns:repeat(4,1fr); }
+    .stat-cell { text-align:center; padding:0.5rem; border-right:1px solid var(--border); }
+    .stat-cell:last-child { border-right:none; }
+    .stat-cell-num { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:var(--navy); line-height:1; }
+    .stat-cell-num span { color:var(--blue); }
+    .stat-cell-lbl { font-size:0.78rem; color:var(--slate); margin-top:4px; }
+
+    /* ── BODY LAYOUT ── */
+    .page-body { display:grid; grid-template-columns:265px 1fr; gap:1.5rem; padding:2rem 5% 5rem; max-width:1400px; margin:0 auto; align-items:start; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { position:sticky; top:86px; background:#fff; border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+    .sidebar-header { display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.25rem; border-bottom:1px solid var(--border); }
+    .sidebar-header h3 { font-family:'Syne',sans-serif; font-size:0.88rem; font-weight:700; color:var(--navy); }
+    .sidebar-reset { background:none; border:none; cursor:pointer; font-size:0.75rem; color:var(--blue); font-family:'Inter',sans-serif; font-weight:500; }
+    .fs { padding:1.1rem 1.25rem; border-bottom:1px solid var(--border); }
+    .fs:last-child { border-bottom:none; }
+    .fs-head { display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:0.9rem; user-select:none; }
+    .fs-head h4 { font-size:0.74rem; font-weight:700; color:var(--navy); letter-spacing:0.04em; text-transform:uppercase; }
+    .fchev { width:15px; height:15px; stroke:var(--slate); fill:none; stroke-width:2; transition:transform 0.2s; }
+    .fs.collapsed .fchev { transform:rotate(-90deg); }
+    .fs.collapsed .fs-body { display:none; }
+    .fl { display:flex; flex-direction:column; gap:7px; }
+    .fi { display:flex; align-items:center; justify-content:space-between; }
+    .fi label { display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--navy); cursor:pointer; flex:1; }
+    .fi input[type="checkbox"] { width:15px; height:15px; accent-color:var(--blue); cursor:pointer; flex-shrink:0; }
+    .fc { font-size:0.7rem; color:var(--slate); background:#f1f5f9; border-radius:100px; padding:1px 7px; font-weight:500; }
+    .exp-slider { margin-top:6px; }
+    .exp-range { display:flex; justify-content:space-between; font-size:0.78rem; color:var(--slate); margin-bottom:6px; }
+    .exp-range strong { color:var(--navy); font-weight:600; }
+    .range-slider { width:100%; height:4px; border-radius:2px; outline:none; background:linear-gradient(to right,var(--blue) 0%,var(--blue) 55%,#e2e8f0 55%); appearance:none; cursor:pointer; }
+    .range-slider::-webkit-slider-thumb { appearance:none; width:17px; height:17px; border-radius:50%; background:var(--blue); border:2px solid #fff; box-shadow:0 0 0 2px var(--blue); cursor:pointer; }
+    .avail-pills { display:flex; flex-direction:column; gap:6px; }
+    .avail-pill { display:flex; align-items:center; justify-content:space-between; padding:7px 12px; border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:0.81rem; color:var(--slate); transition:all 0.2s; background:none; font-family:'Inter',sans-serif; text-align:left; width:100%; }
+    .avail-pill:hover { border-color:var(--blue); color:var(--navy); }
+    .avail-pill.active { background:var(--blue-xl); border-color:var(--blue); color:var(--blue); font-weight:600; }
+    .avail-dot { width:7px; height:7px; border-radius:50%; }
+    .dot-green { background:#22c55e; }
+    .dot-amber { background:var(--amber); }
+    .dot-red { background:#ef4444; }
+
+    /* ── MAIN CONTENT ── */
+    .main-col { min-width:0; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; gap:1rem; flex-wrap:wrap; }
+    .toolbar-left { display:flex; align-items:center; gap:1rem; }
+    .results-count { font-size:0.88rem; color:var(--slate); }
+    .results-count strong { color:var(--navy); font-weight:700; }
+    .view-toggle { display:flex; gap:4px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:3px; }
+    .vt-btn { width:32px; height:32px; border:none; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:none; transition:background 0.2s; }
+    .vt-btn svg { width:15px; height:15px; stroke:var(--slate); fill:none; stroke-width:2; }
+    .vt-btn.active { background:var(--blue); }
+    .vt-btn.active svg { stroke:#fff; }
+    .vt-btn:not(.active):hover { background:#f1f5f9; }
+    .sort-select { border:1px solid var(--border); border-radius:8px; padding:0.45rem 2rem 0.45rem 0.75rem; font-family:'Inter',sans-serif; font-size:0.82rem; color:var(--navy); background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 8px center; appearance:none; outline:none; cursor:pointer; }
+
+    /* ── UPGRADE BANNER ── */
+    .upgrade-banner { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); border-radius:16px; padding:1.25rem 1.75rem; margin-bottom:1.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .ub-text h3 { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:800; color:#fff; margin-bottom:3px; }
+    .ub-text p { font-size:0.78rem; color:rgba(255,255,255,0.5); }
+    .ub-features { display:flex; gap:1.5rem; flex-wrap:wrap; }
+    .ub-feat { display:flex; align-items:center; gap:6px; font-size:0.76rem; color:rgba(255,255,255,0.6); }
+    .ub-feat svg { width:13px; height:13px; fill:none; stroke:var(--amber); stroke-width:2.5; }
+    .btn-upgrade { padding:0.6rem 1.25rem; background:var(--amber); color:#fff; border:none; border-radius:9px; font-family:'Inter',sans-serif; font-size:0.82rem; font-weight:700; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-block; transition:background 0.2s; }
+    .btn-upgrade:hover { background:#d97706; }
+
+    /* ── CANDIDATE CARDS (GRID) ── */
+    .candidates-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem; }
+    .candidates-list { display:flex; flex-direction:column; gap:0.9rem; }
+
+    .cand-card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:1.5rem; transition:box-shadow 0.25s, transform 0.2s, border-color 0.25s; position:relative; }
+    .cand-card:hover { box-shadow:0 8px 32px rgba(0,0,0,0.08); transform:translateY(-3px); border-color:var(--blue); }
+    .cand-card.featured-cand { border-color:var(--amber); }
+    .featured-tag { position:absolute; top:0; right:16px; background:var(--amber); color:#fff; font-size:0.65rem; font-weight:700; padding:3px 10px; border-radius:0 0 8px 8px; letter-spacing:0.04em; }
+
+    .cc-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem; gap:0.75rem; }
+    .cc-profile { display:flex; align-items:center; gap:12px; }
+    .cc-avatar { width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:1rem; flex-shrink:0; position:relative; }
+    .av1{background:#dbeafe;color:#1d4ed8;} .av2{background:#fce7f3;color:#be185d;}
+    .av3{background:#d1fae5;color:#065f46;} .av4{background:#ede9fe;color:#6d28d9;}
+    .av5{background:#fee2e2;color:#b91c1c;} .av6{background:#fef9c3;color:#a16207;}
+    .av7{background:#e0f2fe;color:#0369a1;} .av8{background:#f3e8ff;color:#7e22ce;}
+    .av9{background:#ecfdf5;color:#065f46;} .av10{background:#fff7ed;color:#c2410c;}
+    .av11{background:#f0f9ff;color:#0284c7;} .av12{background:#fdf4ff;color:#a21caf;}
+    .avail-indicator { position:absolute; bottom:2px; right:2px; width:13px; height:13px; border-radius:50%; border:2px solid #fff; }
+    .ind-open { background:#22c55e; }
+    .ind-passive { background:var(--amber); }
+    .ind-closed { background:#94a3b8; }
+
+    .cc-info { min-width:0; }
+    .cc-name { font-family:'Syne',sans-serif; font-size:0.98rem; font-weight:800; color:var(--navy); line-height:1.2; margin-bottom:2px; }
+    .cc-role { font-size:0.8rem; color:var(--blue); font-weight:600; margin-bottom:2px; }
+    .cc-location { font-size:0.76rem; color:var(--slate); display:flex; align-items:center; gap:4px; }
+    .cc-location svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2; }
+
+    .cc-actions-top { display:flex; flex-direction:column; gap:6px; align-items:flex-end; }
+    .btn-save-cand { width:32px; height:32px; border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:none; transition:all 0.2s; }
+    .btn-save-cand svg { width:14px; height:14px; fill:none; stroke:var(--slate); stroke-width:2; }
+    .btn-save-cand:hover { border-color:var(--blue); background:var(--blue-xl); }
+    .btn-save-cand:hover svg, .btn-save-cand.saved svg { stroke:var(--blue); }
+    .btn-save-cand.saved svg { fill:var(--blue); }
+    .avail-badge { padding:3px 9px; border-radius:100px; font-size:0.68rem; font-weight:700; white-space:nowrap; }
+    .ab-open { background:#f0fdf4; border:1px solid #bbf7d0; color:#16a34a; }
+    .ab-passive { background:#fffbeb; border:1px solid #fde68a; color:#d97706; }
+    .ab-closed { background:#f8fafc; border:1px solid var(--border); color:var(--slate); }
+
+    .cc-exp { font-size:0.8rem; color:var(--slate); margin-bottom:0.8rem; display:flex; align-items:center; gap:5px; }
+    .cc-exp svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; }
+
+    .cc-skills { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:0.9rem; }
+    .sk { padding:4px 10px; border-radius:6px; font-size:0.71rem; font-weight:600; }
+    .sk-blue { background:var(--blue-xl); color:var(--blue); }
+    .sk-purple { background:#f5f3ff; color:#7c3aed; }
+    .sk-green { background:#f0fdf4; color:#16a34a; }
+    .sk-gray { background:#f1f5f9; color:var(--slate); }
+    .sk-orange { background:#fff7ed; color:#ea6c00; }
+
+    .cc-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:1rem; }
+    .cc-stat { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:6px 8px; text-align:center; }
+    .cc-stat-val { font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:800; color:var(--navy); line-height:1; }
+    .cc-stat-lbl { font-size:0.63rem; color:var(--slate); margin-top:2px; }
+
+    .cc-footer { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid var(--border); gap:0.75rem; flex-wrap:wrap; }
+    .cc-salary { font-size:0.82rem; color:var(--slate); }
+    .cc-salary strong { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:800; color:var(--navy); display:block; line-height:1; }
+    .cc-btns { display:flex; gap:7px; }
+    .btn-profile { padding:7px 14px; border:1px solid var(--border); border-radius:8px; background:none; color:var(--navy); font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-block; }
+    .btn-profile:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-xl); }
+    .btn-contact { padding:7px 14px; background:var(--blue); color:#fff; border:none; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:700; cursor:pointer; transition:background 0.2s; }
+    .btn-contact:hover { background:var(--blue-l); }
+
+    /* List view card */
+    .cand-list-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1.25rem; transition:box-shadow 0.2s, transform 0.2s, border-color 0.2s; }
+    .cand-list-card:hover { box-shadow:0 6px 24px rgba(0,0,0,0.07); transform:translateY(-2px); border-color:var(--blue); }
+
+    /* ── PAGINATION ── */
+    .pagination { display:flex; align-items:center; justify-content:space-between; margin-top:2rem; padding:1rem 0; border-top:1px solid var(--border); flex-wrap:wrap; gap:1rem; }
+    .pagination-info { font-size:0.82rem; color:var(--slate); }
+    .pagination-pages { display:flex; gap:4px; align-items:center; }
+    .page-btn { width:36px; height:36px; border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.82rem; font-weight:500; color:var(--slate); cursor:pointer; background:none; transition:all 0.2s; font-family:'Inter',sans-serif; }
+    .page-btn:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-xl); }
+    .page-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700; }
+    .page-btn.nav-btn { width:auto; padding:0 12px; display:flex; align-items:center; gap:4px; }
+    .page-btn.nav-btn svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; }
+    .page-ellipsis { color:var(--slate); padding:0 4px; font-size:0.82rem; }
+
+    /* Contact modal */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:200; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.25s; backdrop-filter:blur(4px); }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal { background:#fff; border-radius:20px; padding:2rem; max-width:460px; width:90%; transform:scale(0.92); transition:transform 0.25s; }
+    .modal-overlay.open .modal { transform:scale(1); }
+    .modal-head { display:flex; align-items:center; gap:12px; margin-bottom:1.5rem; }
+    .modal-avatar { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:1rem; }
+    .modal-head-info strong { display:block; font-family:'Syne',sans-serif; font-weight:800; color:var(--navy); }
+    .modal-head-info span { font-size:0.8rem; color:var(--slate); }
+    .modal h3 { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; color:var(--navy); margin-bottom:1.25rem; }
+    .modal-form { display:flex; flex-direction:column; gap:0.85rem; }
+    .mf-group { display:flex; flex-direction:column; gap:4px; }
+    .mf-group label { font-size:0.78rem; font-weight:600; color:var(--navy); }
+    .mf-group input, .mf-group select, .mf-group textarea { border:1px solid var(--border); border-radius:9px; padding:0.6rem 0.85rem; font-family:'Inter',sans-serif; font-size:0.85rem; color:var(--navy); background:#fff; outline:none; transition:border-color 0.2s; }
+    .mf-group input:focus, .mf-group select:focus, .mf-group textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,0.08); }
+    .mf-group textarea { resize:vertical; min-height:90px; }
+    .modal-actions { display:flex; gap:0.75rem; margin-top:1.25rem; }
+    .btn-send { flex:1; padding:0.75rem; background:var(--blue); color:#fff; border:none; border-radius:10px; font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:700; cursor:pointer; transition:background 0.2s; }
+    .btn-send:hover { background:var(--blue-l); }
+    .btn-cancel { padding:0.75rem 1.25rem; border:1px solid var(--border); border-radius:10px; background:none; font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:600; color:var(--navy); cursor:pointer; transition:all 0.2s; }
+    .btn-cancel:hover { border-color:var(--blue); color:var(--blue); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1100px) { .candidates-grid { grid-template-columns:1fr; } }
+    @media (max-width:900px) { .page-body { grid-template-columns:1fr; } .sidebar { position:static; } nav .nav-links { display:none; } .stats-strip { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:560px) { .hero-search { flex-direction:column; } .cc-stats { grid-template-columns:repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <span>Talent<em>Bridge</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="jobs.html">Find Jobs</a></li>
+    <li><a href="companies.html">Companies</a></li>
+    <li><a href="candidates.html" class="active">Candidates</a></li>
+    <li><a href="index.html#how-it-works">How It Works</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-outline-nav">Sign In</a>
+    <a href="register.html" class="btn-primary-nav">Post a Job</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">›</span>
+      <span style="color:rgba(255,255,255,0.65)">Browse Candidates</span>
+    </div>
+    <h1>Find Your Next <span>Star</span><br/>Hire Today</h1>
+    <p>Browse <strong>280,000+</strong> pre-vetted candidates actively looking for new opportunities. Filter by skills, experience, salary, and availability.</p>
+
+    <div class="recruiter-tabs">
+      <button class="rec-tab active" onclick="switchTab(this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        All Candidates
+      </button>
+      <button class="rec-tab" onclick="switchTab(this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Open to Work
+      </button>
+      <button class="rec-tab" onclick="switchTab(this)">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Featured Profiles
+      </button>
+      <button class="rec-tab" onclick="switchTab(this)">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Senior+ Level
+      </button>
+    </div>
+
+    <div class="hero-search">
+      <div class="hsi" style="flex:1.5">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Job title, skill or keyword…" id="cand-search" />
+        <div class="hsi-divider"></div>
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input type="text" placeholder="Location or remote" style="max-width:160px" />
+      </div>
+      <button class="btn-hero-search" onclick="doSearch()">Search Talent</button>
+    </div>
+
+    <div class="skill-quick">
+      <span class="sq-label">Top skills:</span>
+      <button class="sq-pill" onclick="this.style.background='rgba(37,99,235,0.2)';this.style.color='#fff'">React</button>
+      <button class="sq-pill">Python</button>
+      <button class="sq-pill">Product Design</button>
+      <button class="sq-pill">Data Science</button>
+      <button class="sq-pill">Go / Golang</button>
+      <button class="sq-pill">TypeScript</button>
+      <button class="sq-pill">AWS</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-cell"><div class="stat-cell-num">280<span>K+</span></div><div class="stat-cell-lbl">Candidate Profiles</div></div>
+  <div class="stat-cell"><div class="stat-cell-num">14<span>K+</span></div><div class="stat-cell-lbl">Open to Work Now</div></div>
+  <div class="stat-cell"><div class="stat-cell-num">94<span>%</span></div><div class="stat-cell-lbl">Response Rate</div></div>
+  <div class="stat-cell"><div class="stat-cell-num">7<span> days</span></div><div class="stat-cell-lbl">Avg. Time to Hire</div></div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Filters</h3>
+      <button class="sidebar-reset" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <!-- Role / Category -->
+    <div class="fs" id="fs-role">
+      <div class="fs-head" onclick="toggleSection('fs-role')">
+        <h4>Role / Category</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body fl">
+        <div class="fi"><label><input type="checkbox" checked> Software Engineering</label><span class="fc">84K</span></div>
+        <div class="fi"><label><input type="checkbox"> Design & UX</label><span class="fc">31K</span></div>
+        <div class="fi"><label><input type="checkbox"> Data & Analytics</label><span class="fc">46K</span></div>
+        <div class="fi"><label><input type="checkbox"> Product Management</label><span class="fc">22K</span></div>
+        <div class="fi"><label><input type="checkbox"> Marketing</label><span class="fc">28K</span></div>
+        <div class="fi"><label><input type="checkbox"> DevOps & Infra</label><span class="fc">19K</span></div>
+        <div class="fi"><label><input type="checkbox"> Cybersecurity</label><span class="fc">14K</span></div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="fs" id="fs-exp">
+      <div class="fs-head" onclick="toggleSection('fs-exp')">
+        <h4>Experience Level</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body fl">
+        <div class="fi"><label><input type="checkbox"> Entry (0–2 yrs)</label><span class="fc">62K</span></div>
+        <div class="fi"><label><input type="checkbox"> Mid (3–5 yrs)</label><span class="fc">94K</span></div>
+        <div class="fi"><label><input type="checkbox" checked> Senior (6–10 yrs)</label><span class="fc">78K</span></div>
+        <div class="fi"><label><input type="checkbox"> Lead / Staff</label><span class="fc">28K</span></div>
+        <div class="fi"><label><input type="checkbox"> Executive / C-Suite</label><span class="fc">18K</span></div>
+      </div>
+    </div>
+
+    <!-- Expected Salary -->
+    <div class="fs" id="fs-salary">
+      <div class="fs-head" onclick="toggleSection('fs-salary')">
+        <h4>Expected Salary</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body">
+        <div class="exp-range"><span>Max: <strong id="sal-max">$160k</strong></span><span>/ year</span></div>
+        <input type="range" class="range-slider" id="sal-slider" min="0" max="100" value="55" oninput="updateSalary(this.value)" />
+      </div>
+    </div>
+
+    <!-- Availability -->
+    <div class="fs" id="fs-avail">
+      <div class="fs-head" onclick="toggleSection('fs-avail')">
+        <h4>Availability</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body avail-pills">
+        <button class="avail-pill active" onclick="selectAvail(this)"><span style="display:flex;align-items:center;gap:7px;"><span class="avail-dot dot-green"></span>Open to Work Now</span></button>
+        <button class="avail-pill" onclick="selectAvail(this)"><span style="display:flex;align-items:center;gap:7px;"><span class="avail-dot dot-amber"></span>Passively Looking</span></button>
+        <button class="avail-pill" onclick="selectAvail(this)"><span style="display:flex;align-items:center;gap:7px;"><span class="avail-dot" style="background:#94a3b8"></span>Not Available</span></button>
+      </div>
+    </div>
+
+    <!-- Work Preference -->
+    <div class="fs" id="fs-work">
+      <div class="fs-head" onclick="toggleSection('fs-work')">
+        <h4>Work Preference</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body fl">
+        <div class="fi"><label><input type="checkbox" checked> Remote</label><span class="fc">142K</span></div>
+        <div class="fi"><label><input type="checkbox"> Hybrid</label><span class="fc">98K</span></div>
+        <div class="fi"><label><input type="checkbox"> On-site</label><span class="fc">40K</span></div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="fs" id="fs-skills">
+      <div class="fs-head" onclick="toggleSection('fs-skills')">
+        <h4>Key Skills</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body fl">
+        <div class="fi"><label><input type="checkbox"> React / Next.js</label><span class="fc">48K</span></div>
+        <div class="fi"><label><input type="checkbox"> Python</label><span class="fc">62K</span></div>
+        <div class="fi"><label><input type="checkbox"> AWS / Cloud</label><span class="fc">34K</span></div>
+        <div class="fi"><label><input type="checkbox"> Figma</label><span class="fc">24K</span></div>
+        <div class="fi"><label><input type="checkbox"> Node.js</label><span class="fc">38K</span></div>
+        <div class="fi"><label><input type="checkbox"> Go / Golang</label><span class="fc">18K</span></div>
+        <div class="fi"><label><input type="checkbox"> Kubernetes</label><span class="fc">22K</span></div>
+        <div class="fi"><label><input type="checkbox"> SQL</label><span class="fc">56K</span></div>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="fs" id="fs-loc">
+      <div class="fs-head" onclick="toggleSection('fs-loc')">
+        <h4>Location</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="fs-body fl">
+        <div class="fi"><label><input type="checkbox"> San Francisco, CA</label><span class="fc">18K</span></div>
+        <div class="fi"><label><input type="checkbox"> New York, NY</label><span class="fc">22K</span></div>
+        <div class="fi"><label><input type="checkbox"> Austin, TX</label><span class="fc">9K</span></div>
+        <div class="fi"><label><input type="checkbox"> Seattle, WA</label><span class="fc">12K</span></div>
+        <div class="fi"><label><input type="checkbox" checked> Remote / Anywhere</label><span class="fc">142K</span></div>
+        <div class="fi"><label><input type="checkbox"> London, UK</label><span class="fc">14K</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-col">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="results-count"><strong>14,280</strong> candidates found</div>
+        <div class="view-toggle">
+          <button class="vt-btn active" id="grid-btn" onclick="setView('grid')" title="Grid">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="vt-btn" id="list-btn" onclick="setView('list')" title="List">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <select class="sort-select">
+        <option>Best Match</option>
+        <option>Most Recent</option>
+        <option>Years of Experience</option>
+        <option>Expected Salary ↑</option>
+        <option>Expected Salary ↓</option>
+      </select>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div class="upgrade-banner">
+      <div class="ub-text">
+        <h3>🚀 Unlock Full Candidate Access</h3>
+        <p>Upgrade to Recruiter Pro to contact candidates directly and view full profiles.</p>
+      </div>
+      <div class="ub-features">
+        <span class="ub-feat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Unlimited contacts</span>
+        <span class="ub-feat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Full resume access</span>
+        <span class="ub-feat"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>ATS integration</span>
+      </div>
+      <a href="register.html" class="btn-upgrade">Upgrade — $99/mo</a>
+    </div>
+
+    <!-- Candidate Cards -->
+    <div class="candidates-grid" id="cands-container">
+
+      <!-- Candidate 1 -->
+      <div class="cand-card featured-cand">
+        <div class="featured-tag">⭐ Featured</div>
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av1">JK<span class="avail-indicator ind-open"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">James K.</div>
+              <div class="cc-role">Senior Full Stack Engineer</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>San Francisco, CA · Remote OK</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-open">● Open to Work</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>8 years exp. · Previously at Vercel, Netlify</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">React</span><span class="sk sk-blue">Next.js</span><span class="sk sk-purple">TypeScript</span>
+          <span class="sk sk-green">Node.js</span><span class="sk sk-gray">PostgreSQL</span><span class="sk sk-orange">AWS</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">8 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">12</div><div class="cc-stat-lbl">Projects</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">4.9★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$130k – $160k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <a href="profile.html">
+  <button class="btn-profile">View Profile</button>
+</a>
+
+            <button class="btn-contact" onclick="openContact('James K.','Senior Full Stack Engineer','av1')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 2 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av2">SR<span class="avail-indicator ind-open"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">Sara R.</div>
+              <div class="cc-role">Lead Product Designer</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>New York, NY · Remote preferred</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-open">● Open to Work</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>6 years exp. · Previously at Figma, Airbnb</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Figma</span><span class="sk sk-blue">Design Systems</span>
+          <span class="sk sk-purple">Prototyping</span><span class="sk sk-green">UX Research</span><span class="sk sk-gray">Accessibility</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">6 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">8</div><div class="cc-stat-lbl">Projects</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">4.8★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$120k – $150k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('Sara R.','Lead Product Designer','av2')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 3 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av3">ML<span class="avail-indicator ind-passive"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">Marcus L.</div>
+              <div class="cc-role">Senior Data Scientist</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Seattle, WA · Hybrid or Remote</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-passive">◐ Passively Looking</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>9 years exp. · Previously at Amazon, Palantir</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Python</span><span class="sk sk-blue">SQL</span>
+          <span class="sk sk-purple">Machine Learning</span><span class="sk sk-green">PyTorch</span><span class="sk sk-gray">dbt</span><span class="sk sk-orange">Spark</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">9 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">15</div><div class="cc-stat-lbl">Projects</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">4.9★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$140k – $175k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('Marcus L.','Senior Data Scientist','av3')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 4 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av4">AK<span class="avail-indicator ind-open"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">Aisha K.</div>
+              <div class="cc-role">Engineering Manager</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Austin, TX · Open to relocation</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-open">● Open to Work</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>11 years exp. · Previously at Stripe, Square</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Team Leadership</span><span class="sk sk-blue">Go</span>
+          <span class="sk sk-purple">System Design</span><span class="sk sk-green">Mentorship</span><span class="sk sk-gray">Agile</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">11 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">30+</div><div class="cc-stat-lbl">Team Managed</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">5.0★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$180k – $220k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('Aisha K.','Engineering Manager','av4')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 5 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av5">TP<span class="avail-indicator ind-open"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">Tom P.</div>
+              <div class="cc-role">DevOps / Platform Engineer</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote · Worldwide</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-open">● Open to Work</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>7 years exp. · Previously at Cloudflare, HashiCorp</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Kubernetes</span><span class="sk sk-blue">Terraform</span>
+          <span class="sk sk-purple">AWS</span><span class="sk sk-green">CI/CD</span><span class="sk sk-gray">Linux</span><span class="sk sk-orange">Golang</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">7 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">20+</div><div class="cc-stat-lbl">Infra Projects</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">4.7★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$125k – $155k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('Tom P.','DevOps Engineer','av5')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 6 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av6">NW<span class="avail-indicator ind-passive"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">Nina W.</div>
+              <div class="cc-role">Product Manager — Growth</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>London, UK · Hybrid</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-passive">◐ Passively Looking</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>5 years exp. · Previously at Monzo, Revolut</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Growth Strategy</span><span class="sk sk-blue">A/B Testing</span>
+          <span class="sk sk-purple">SQL</span><span class="sk sk-green">OKRs</span><span class="sk sk-gray">Roadmapping</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">5 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">3x</div><div class="cc-stat-lbl">Growth Led</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">4.8★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$110k – $140k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('Nina W.','Product Manager','av6')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 7 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av7">DL<span class="avail-indicator ind-open"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">David L.</div>
+              <div class="cc-role">Staff Backend Engineer</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote · US timezone</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-open">● Open to Work</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>10 years exp. · Previously at Uber, Lyft</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Java</span><span class="sk sk-blue">Kafka</span>
+          <span class="sk sk-purple">Microservices</span><span class="sk sk-green">Redis</span><span class="sk sk-gray">System Design</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">10 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">500M+</div><div class="cc-stat-lbl">Users Served</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">4.9★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$155k – $190k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('David L.','Staff Backend Engineer','av7')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate 8 -->
+      <div class="cand-card">
+        <div class="cc-top">
+          <div class="cc-profile">
+            <div class="cc-avatar av8">YT<span class="avail-indicator ind-open"></span></div>
+            <div class="cc-info">
+              <div class="cc-name">Yuki T.</div>
+              <div class="cc-role">AI / ML Engineer</div>
+              <div class="cc-location"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>San Francisco, CA · On-site or Hybrid</div>
+            </div>
+          </div>
+          <div class="cc-actions-top">
+            <button class="btn-save-cand" onclick="toggleSaveCand(this)"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <span class="avail-badge ab-open">● Open to Work</span>
+          </div>
+        </div>
+        <div class="cc-exp"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>6 years exp. · Previously at OpenAI, DeepMind</div>
+        <div class="cc-skills">
+          <span class="sk sk-blue">Python</span><span class="sk sk-blue">PyTorch</span>
+          <span class="sk sk-purple">LLMs</span><span class="sk sk-green">RLHF</span><span class="sk sk-gray">CUDA</span><span class="sk sk-orange">MLOps</span>
+        </div>
+        <div class="cc-stats">
+          <div class="cc-stat"><div class="cc-stat-val">6 yrs</div><div class="cc-stat-lbl">Experience</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">8</div><div class="cc-stat-lbl">Papers Published</div></div>
+          <div class="cc-stat"><div class="cc-stat-val">5.0★</div><div class="cc-stat-lbl">Rating</div></div>
+        </div>
+        <div class="cc-footer">
+          <div class="cc-salary"><small>Expecting</small><strong>$160k – $210k</strong><small>/yr</small></div>
+          <div class="cc-btns">
+            <button class="btn-profile">View Profile</button>
+            <button class="btn-contact" onclick="openContact('Yuki T.','AI/ML Engineer','av8')">Contact</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cands-container -->
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <div class="pagination-info">Showing <strong>1–8</strong> of <strong>14,280</strong> candidates</div>
+      <div class="pagination-pages">
+        <button class="page-btn nav-btn" onclick="changePage(currentPage-1)">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Prev
+        </button>
+        <button class="page-btn active" onclick="changePage(1)">1</button>
+        <button class="page-btn" onclick="changePage(2)">2</button>
+        <button class="page-btn" onclick="changePage(3)">3</button>
+        <button class="page-btn" onclick="changePage(4)">4</button>
+        <span class="page-ellipsis">…</span>
+        <button class="page-btn" onclick="changePage(1785)">1785</button>
+        <button class="page-btn nav-btn" onclick="changePage(currentPage+1)">
+          Next <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal-overlay" id="contact-modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="cc-avatar modal-avatar" id="modal-avatar">JK</div>
+      <div class="modal-head-info">
+        <strong id="modal-name">James K.</strong>
+        <span id="modal-role">Senior Full Stack Engineer</span>
+      </div>
+    </div>
+    <h3>Send a Message</h3>
+    <div class="modal-form">
+      <div class="mf-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith — Recruiter at Acme Corp" />
+      </div>
+      <div class="mf-group">
+        <label>Subject</label>
+        <select>
+          <option>Job Opportunity at [Company]</option>
+          <option>Interested in your profile</option>
+          <option>Contract / Freelance opportunity</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="mf-group">
+        <label>Message</label>
+        <textarea placeholder="Hi! I came across your profile on TalentBridge and I'm really impressed by your background. We have an exciting opportunity at..."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-send" onclick="sendMessage()">Send Message →</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentPage = 1;
+
+  function toggleSection(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function switchTab(btn) {
+    document.querySelectorAll('.rec-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setView(type) {
+    const c = document.getElementById('cands-container');
+    const gb = document.getElementById('grid-btn');
+    const lb = document.getElementById('list-btn');
+    if (type === 'list') {
+      c.classList.remove('candidates-grid'); c.classList.add('candidates-list');
+      lb.classList.add('active'); gb.classList.remove('active');
+    } else {
+      c.classList.remove('candidates-list'); c.classList.add('candidates-grid');
+      gb.classList.add('active'); lb.classList.remove('active');
+    }
+  }
+
+  function toggleSaveCand(btn) {
+    btn.classList.toggle('saved');
+  }
+
+  function selectAvail(btn) {
+    document.querySelectorAll('.avail-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  const salMap = [40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,200,220,240,260,280,300];
+  function updateSalary(val) {
+    const idx = Math.round(val * (salMap.length - 1) / 100);
+    document.getElementById('sal-max').textContent = '$' + salMap[idx] + 'k';
+    document.getElementById('sal-slider').style.background =
+      `linear-gradient(to right, var(--blue) 0%, var(--blue) ${val}%, #e2e8f0 ${val}%)`;
+  }
+
+  function resetFilters() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  }
+
+  function changePage(p) {
+    if (p < 1 || p > 1785) return;
+    currentPage = p;
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      const n = parseInt(btn.textContent);
+      if (!isNaN(n)) btn.classList.toggle('active', n === p);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openContact(name, role, avatarClass) {
+    document.getElementById('modal-name').textContent = name;
+    document.getElementById('modal-role').textContent = role;
+    const av = document.getElementById('modal-avatar');
+    av.className = 'cc-avatar modal-avatar ' + avatarClass;
+    av.textContent = name.split(' ').map(n => n[0]).join('');
+    document.getElementById('contact-modal').classList.add('open');
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('contact-modal')) {
+      document.getElementById('contact-modal').classList.remove('open');
+    }
+  }
+
+  function sendMessage() {
+    closeModal();
+    setTimeout(() => alert('✓ Message sent! The candidate will be notified.'), 200);
+  }
+
+  function doSearch() {
+    const val = document.getElementById('cand-search').value.trim();
+    if (val) console.log('Searching candidates:', val);
+  }
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>

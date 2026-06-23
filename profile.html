@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>James K. — Profile · TalentBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#0A0F2C; --navy2:#111827; --blue:#2563EB; --blue-l:#3B82F6;
+      --blue-xl:#EFF6FF; --amber:#F59E0B; --white:#F8FAFF;
+      --slate:#64748B; --slate-l:#CBD5E1; --border:#E2E8F0; --card:#FFFFFF;
+      --green:#16a34a; --green-l:#f0fdf4;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── NAV ── */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(10,15,44,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.07); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo .logo-icon { width:36px; height:36px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .nav-logo .logo-icon svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2; }
+    .nav-logo span { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:#fff; letter-spacing:-0.02em; }
+    .nav-logo span em { color:var(--amber); font-style:normal; }
+    .nav-cta { display:flex; gap:0.75rem; align-items:center; }
+    .btn-outline-nav { padding:0.45rem 1.1rem; border:1px solid rgba(255,255,255,0.25); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:500; transition:all 0.2s; }
+    .btn-outline-nav:hover { border-color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.06); }
+    .btn-primary-nav { padding:0.45rem 1.25rem; background:var(--blue); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:600; transition:background 0.2s; }
+    .btn-primary-nav:hover { background:var(--blue-l); }
+
+    /* ── PROFILE HERO ── */
+    .profile-hero {
+      background: var(--navy);
+      padding: 100px 5% 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.13) 0%, transparent 70%);
+      top: -80px; right: -50px;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+      border: 3px solid var(--blue);
+      overflow: hidden;
+      background: #dbeafe;
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-avatar .avail-dot {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 3px solid var(--navy);
+      background: #22c55e;
+    }
+    .profile-title h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.15rem;
+    }
+    .profile-title .role {
+      font-size: 1.1rem;
+      color: var(--blue-l);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .profile-title .location {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .profile-title .location svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+    .meta-item strong { color: #fff; font-weight: 700; }
+    .meta-item svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .profile-actions {
+      margin-top: 1.2rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .btn-contact-profile {
+      padding: 0.6rem 1.5rem;
+      background: var(--blue);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-contact-profile:hover { background: var(--blue-l); }
+    .btn-save-profile {
+      padding: 0.6rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      background: none;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-save-profile:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); }
+    .btn-save-profile svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .btn-back {
+      display: inline-block;
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .btn-back:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── PROFILE BODY ── */
+    .profile-body {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      padding: 2.5rem 5% 4rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* ── MAIN COLUMN ── */
+    .main-col { min-width: 0; }
+    .section-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-block:last-child { margin-bottom: 0; }
+    .section-block h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-block h2 svg { width: 20px; height: 20px; fill: none; stroke: var(--blue); stroke-width: 2; }
+
+    /* Bio */
+    .bio-text {
+      color: var(--slate);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Skills */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--blue-xl);
+      color: var(--blue);
+    }
+    .skill-tag.purple { background: #f5f3ff; color: #7c3aed; }
+    .skill-tag.green { background: #f0fdf4; color: #16a34a; }
+    .skill-tag.orange { background: #fff7ed; color: #c2410c; }
+    .skill-tag.gray { background: #f1f5f9; color: var(--slate); }
+
+    /* Experience */
+    .exp-item {
+      display: flex;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .exp-logo {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      background: #e8f0fe; color: #1a73e8;
+    }
+    .exp-logo.vc { background: #f3e8fd; color: #8b5cf6; }
+    .exp-logo.nl { background: #d1fae5; color: #065f46; }
+    .exp-content { flex: 1; }
+    .exp-content .title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .exp-content .company {
+      font-size: 0.8rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .exp-content .period {
+      font-size: 0.78rem;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .exp-content .desc {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* Projects / Portfolio */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.06); border-color: var(--blue); }
+    .project-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .project-card .p-desc {
+      font-size: 0.78rem;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+    .project-card .p-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .project-card .p-tags span {
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--blue-xl);
+      color: var(--blue);
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .side-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1.5rem;
+    }
+    .side-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .side-card h3 svg { width: 16px; height: 16px; fill: none; stroke: var(--blue); stroke-width: 2; }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 0.82rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .label { color: var(--slate); }
+    .info-row .value { font-weight: 600; color: var(--navy); }
+
+    .availability-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #16a34a;
+    }
+
+    .contact-side-btn {
+      width: 100%;
+      padding: 0.7rem;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .contact-side-btn:hover { background: var(--blue-l); }
+
+    .link-list { list-style: none; }
+    .link-list li { margin-bottom: 6px; }
+    .link-list a {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-list a:hover { text-decoration: underline; }
+    .link-list svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10,15,44,0.6);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 2rem 2.2rem 2.2rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      animation: modalFade 0.25s ease;
+      position: relative;
+    }
+    @keyframes modalFade {
+      0% { opacity: 0; transform: scale(0.96) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .modal-box .modal-sub {
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--slate);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--navy); }
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--white);
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .modal-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--blue);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.25rem;
+    }
+    .modal-btn:hover { background: var(--blue-l); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy2);
+      color: rgba(255,255,255,0.6);
+      padding: 30px 5% 20px;
+      margin-top: auto;
+    }
+    .footer-bottom {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom-links { display: flex; gap: 1.5rem; }
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .profile-body { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .profile-avatar { width: 80px; height: 80px; }
+      .profile-avatar .avail-dot { width: 16px; height: 16px; bottom: 4px; right: 4px; }
+    }
+    @media (max-width: 600px) {
+      .section-block { padding: 1.25rem; }
+      .exp-item { flex-direction: column; gap: 0.5rem; }
+      .hero-inner { flex-direction: column; align-items: center; text-align: center; }
+      .profile-title .location { justify-content: center; }
+      .profile-meta { justify-content: center; }
+      .profile-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <span>Talent<em>Bridge</em></span>
+  </a>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-outline-nav">Sign In</a>
+    <a href="register.html" class="btn-primary-nav">Post a Job</a>
+  </div>
+</nav>
+
+<!-- PROFILE HERO -->
+<section class="profile-hero">
+  <div class="hero-inner">
+    <div class="profile-avatar">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face&auto=format" alt="James K." />
+      <span class="avail-dot"></span>
+    </div>
+    <div class="profile-title">
+      <h1>James K.</h1>
+      <div class="role">Senior Full Stack Engineer</div>
+      <div class="location">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        San Francisco, CA · Remote OK
+      </div>
+      <div class="profile-meta">
+        <span class="meta-item"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><strong>8 years</strong> experience</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><strong>4.9★</strong> (12 reviews)</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Open to work</span>
+      </div>
+      <div class="profile-actions">
+        <button class="btn-contact-profile" onclick="openContact()">📩 Contact James</button>
+        <button class="btn-save-profile" id="saveProfileBtn" onclick="toggleSaveProfile()">
+          <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Save Profile
+        </button>
+        <!-- View Profile button - navigates back to candidates -->
+        <a href="candidates.html" class="btn-profile" style="text-decoration:none;display:inline-block;padding:7px 16px;border:1px solid rgba(255,255,255,0.25);border-radius:8px;background:none;color:#fff;font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;">
+          ← View All Candidates
+        </a>
+      </div>
+      <a href="candidates.html" class="btn-back">← Back to all candidates</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE BODY -->
+<div class="profile-body">
+
+  <!-- MAIN COLUMN -->
+  <div class="main-col">
+
+    <!-- Bio -->
+    <div class="section-block">
+      <h2><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> About</h2>
+      <p class="bio-text">
+        Senior Full Stack Engineer with 8+ years of experience designing and building scalable web applications. 
+        Passionate about developer experience, performance optimization, and clean architecture. 
+        I've shipped products used by millions of users across fintech, e-commerce, and developer tools. 
+        Currently open to senior engineering roles where I can lead technical strategy and mentor junior engineers.
+      </p>
+    </div>
+
+    <!-- Experience -->
+    <div class="section-block">
+      <h2><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-logo">Ve</div>
+        <div class="exp-content">
+          <div class="title">Senior Software Engineer</div>
+          <div class="company">Vercel · Remote</div>
+          <div class="period">2022 – Present</div>
+          <div class="desc">Led the Next.js infrastructure team, improving deployment times by 40%. Built internal tooling for edge functions and contributed to the open-source Next.js framework.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-logo vc">Nt</div>
+        <div class="exp-content">
+          <div class="title">Full Stack Engineer</div>
+          <div class="company">Netlify · San Francisco, CA</div>
+          <div class="period">2019 – 2022</div>
+          <div class="desc">Designed and maintained the core build pipeline, reducing build failures by 25%. Built internal dashboards for monitoring and observability.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-logo nl">St</div>
+        <div class="exp-content">
+          <div class="title">Junior Full Stack Engineer</div>
+          <div class="company">Stripe · San Francisco, CA</div>
+          <div class="period">2017 – 2019</div>
+          <div class="desc">Worked on the payment processing backend, building RESTful APIs and integrating with third-party services. Shipped features for the Stripe Dashboard.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="section-block">
+      <h2><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Skills</h2>
+      <div class="skill-list">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag purple">TypeScript</span>
+        <span class="skill-tag green">Node.js</span>
+        <span class="skill-tag orange">AWS</span>
+        <span class="skill-tag purple">GraphQL</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag gray">Docker</span>
+        <span class="skill-tag green">Vercel</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag orange">Redis</span>
+        <span class="skill-tag gray">System Design</span>
+      </div>
+    </div>
+
+    <!-- Projects / Portfolio -->
+    <div class="section-block">
+      <h2><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 8-8"/><polyline points="16 9 20 9 20 13"/><path d="M4 5h10"/></svg> Portfolio Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h4>Edge Analytics Dashboard</h4>
+          <div class="p-desc">Real-time analytics dashboard for edge functions, serving 50M+ requests/day.</div>
+          <div class="p-tags"><span>React</span><span>Next.js</span><span>Node.js</span><span>Vercel</span></div>
+        </div>
+        <div class="project-card">
+          <h4>Open Source UI Kit</h4>
+          <div class="p-desc">Component library with 200+ reusable UI primitives, used by 5k+ developers.</div>
+          <div class="p-tags"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Storybook</span></div>
+        </div>
+        <div class="project-card">
+          <h4>E-commerce Platform</h4>
+          <div class="p-desc">Full-featured e-commerce platform with Stripe integration and AI recommendations.</div>
+          <div class="p-tags"><span>Next.js</span><span>PostgreSQL</span><span>Stripe</span><span>Redis</span></div>
+        </div>
+        <div class="project-card">
+          <h4>DevOps Monitoring CLI</h4>
+          <div class="p-desc">CLI tool for monitoring cloud infrastructure, with real-time alerts and logging.</div>
+          <div class="p-tags"><span>Go</span><span>Node.js</span><span>AWS</span><span>CLI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Quick Info -->
+    <div class="side-card">
+      <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Quick Info</h3>
+      <div class="info-row"><span class="label">Availability</span><span class="value"><span class="availability-badge">● Open to Work</span></span></div>
+      <div class="info-row"><span class="label">Expected Salary</span><span class="value">$130k – $160k</span></div>
+      <div class="info-row"><span class="label">Work Preference</span><span class="value">Remote, Hybrid</span></div>
+      <div class="info-row"><span class="label">Location</span><span class="value">San Francisco, CA</span></div>
+      <div class="info-row"><span class="label">Experience</span><span class="value">8 years</span></div>
+      <div class="info-row"><span class="label">Education</span><span class="value">B.S. Computer Science, Stanford</span></div>
+      <button class="contact-side-btn" onclick="openContact()">📩 Contact James</button>
+    </div>
+
+    <!-- Links -->
+    <div class="side-card">
+      <h3><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Links</h3>
+      <ul class="link-list">
+        <li><a href="#"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> github.com/jamesk</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> linkedin.com/in/jamesk</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><polyline points="8 9 12 13 16 9"/><path d="M8 15l4 4 4-4"/></svg> jamesk.dev</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Open to relocate</a></li>
+      </ul>
+    </div>
+
+    <!-- Languages -->
+    <div class="side-card">
+      <h3><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Languages</h3>
+      <div class="info-row"><span class="label">English</span><span class="value">Native / Bilingual</span></div>
+      <div class="info-row"><span class="label">Spanish</span><span class="value">Conversational</span></div>
+      <div class="info-row"><span class="label">French</span><span class="value">Basic</span></div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="side-card">
+      <h3><svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg> Certifications</h3>
+      <div class="info-row"><span class="label">AWS Certified</span><span class="value">Solutions Architect</span></div>
+      <div class="info-row"><span class="label">Google Cloud</span><span class="value">Professional Dev</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONTACT MODAL ─── -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <h2>📩 Contact James</h2>
+    <p class="modal-sub">Send a message to James K. about opportunities or collaborations.</p>
+    <form id="contactForm">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith — Recruiter at Acme Corp" required />
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" placeholder="jane@acme.com" required />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>Job Opportunity</option>
+          <option>Freelance / Contract</option>
+          <option>Collaboration</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Hi James, I came across your profile on TalentBridge and I'm really impressed by your background. We have an exciting opportunity for a Senior Full Stack Engineer at…"></textarea>
+      </div>
+      <button type="submit" class="modal-btn">Send Message →</button>
+    </form>
+  </div>
+</div>
+
+<!-- ─── MODAL (Post a Job) ─── -->
+<div class="modal-overlay" id="jobModal">
+  <div class="modal-box">
+    <button class="modal-close" id="jobModalClose">✕</button>
+    <h2>🚀 Post a Job</h2>
+    <p class="modal-sub">Reach thousands of qualified candidates in minutes.</p>
+    <form id="jobForm">
+      <div class="form-group">
+        <label>Job Title</label>
+        <input type="text" placeholder="e.g. Senior Software Engineer" required />
+      </div>
+      <div class="form-group">
+        <label>Company</label>
+        <input type="text" placeholder="Your company name" required />
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" placeholder="City or Remote" />
+      </div>
+      <div class="form-group">
+        <label>Salary (range)</label>
+        <input type="text" placeholder="$120k – $160k" />
+      </div>
+      <div class="form-group">
+        <label>Email for applications</label>
+        <input type="email" placeholder="careers@company.com" required />
+      </div>
+      <button type="submit" class="modal-btn">Publish Job →</button>
+    </form>
+    <p style="font-size:0.75rem;color:var(--slate);margin-top:1rem;text-align:center;">By posting, you agree to our terms. Your job will be reviewed.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom">
+    <p>© 2025 TalentBridge, Inc. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // ── Contact Modal ──
+    const contactModal = document.getElementById('contactModal');
+    const contactClose = document.getElementById('modalClose');
+
+    window.openContact = function() {
+      contactModal.classList.add('open');
+    };
+
+    contactClose.addEventListener('click', () => contactModal.classList.remove('open'));
+    contactModal.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('open');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('✅ Message sent to James! (demo)');
+      contactModal.classList.remove('open');
+      this.reset();
+    });
+
+    // ── Save Profile Toggle ──
+    window.toggleSaveProfile = function() {
+      const btn = document.getElementById('saveProfileBtn');
+      const saved = btn.dataset.saved === 'true';
+      btn.dataset.saved = !saved;
+      if (!saved) {
+        btn.innerHTML = `<svg viewBox="0 0 24 24" style="fill:#2563EB;stroke:#2563EB;"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Saved`;
+        btn.style.borderColor = '#2563EB';
+        btn.style.color = '#2563EB';
+      } else {
+        btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save Profile`;
+        btn.style.borderColor = 'rgba(255,255,255,0.25)';
+        btn.style.color = '#fff';
+      }
+    };
+
+    // ── Post a Job Modal ──
+    const jobModal = document.getElementById('jobModal');
+    const jobModalClose = document.getElementById('jobModalClose');
+
+    document.querySelector('.btn-primary-nav').addEventListener('click', function(e) {
+      e.preventDefault();
+      jobModal.classList.add('open');
+    });
+
+    jobModalClose.addEventListener('click', () => jobModal.classList.remove('open'));
+    jobModal.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('open');
+    });
+
+    document.getElementById('jobForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('✅ Job posted successfully! (demo)');
+      jobModal.classList.remove('open');
+      this.reset();
+    });
+
+    // ── Sign In ──
+    document.querySelector('.btn-outline-nav').addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'login.html';
+    });
+
+    // ── Nav shadow ──
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.boxShadow =
+        window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+    });
+
+    // ── Close modals with Escape ──
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        contactModal.classList.remove('open');
+        jobModal.classList.remove('open');
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Companies — TalentBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#0A0F2C; --navy2:#111827; --blue:#2563EB; --blue-l:#3B82F6;
+      --blue-xl:#EFF6FF; --amber:#F59E0B; --white:#F8FAFF;
+      --slate:#64748B; --slate-l:#CBD5E1; --border:#E2E8F0; --card:#FFFFFF;
+      --green:#16a34a; --green-l:#f0fdf4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(10,15,44,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.07); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo .logo-icon { width:36px; height:36px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .nav-logo .logo-icon svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2; }
+    .nav-logo span { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:#fff; letter-spacing:-0.02em; }
+    .nav-logo span em { color:var(--amber); font-style:normal; }
+    .nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.88rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:#fff; }
+    .nav-links a.active { color:var(--amber); }
+    .nav-cta { display:flex; gap:0.75rem; align-items:center; }
+    .btn-outline-nav { padding:0.45rem 1.1rem; border:1px solid rgba(255,255,255,0.25); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:500; transition:all 0.2s; }
+    .btn-outline-nav:hover { border-color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.06); }
+    .btn-primary-nav { padding:0.45rem 1.25rem; background:var(--blue); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:600; transition:background 0.2s; }
+    .btn-primary-nav:hover { background:var(--blue-l); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { background:var(--navy); padding:100px 5% 60px; position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%); top:-200px; right:-100px; pointer-events:none; }
+    .page-hero::after { content:''; position:absolute; width:350px; height:350px; border-radius:50%; background:radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%); bottom:-100px; left:5%; pointer-events:none; }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:0.79rem; color:rgba(255,255,255,0.4); margin-bottom:1.5rem; position:relative; z-index:2; }
+    .breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.2s; }
+    .breadcrumb a:hover { color:rgba(255,255,255,0.75); }
+    .breadcrumb .sep { color:rgba(255,255,255,0.2); }
+    .hero-inner { position:relative; z-index:2; }
+    .page-hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:800; color:#fff; letter-spacing:-0.03em; line-height:1.15; margin-bottom:0.75rem; }
+    .page-hero h1 span { color:var(--amber); }
+    .page-hero p { color:rgba(255,255,255,0.5); font-size:1rem; margin-bottom:2rem; max-width:520px; }
+    .page-hero p strong { color:rgba(255,255,255,0.85); }
+
+    /* Hero search */
+    .hero-search { display:flex; gap:8px; max-width:600px; }
+    .hero-search-input { flex:1; display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:0 16px; }
+    .hero-search-input svg { width:16px; height:16px; fill:none; stroke:rgba(255,255,255,0.4); stroke-width:2; flex-shrink:0; }
+    .hero-search-input input { background:none; border:none; outline:none; color:#fff; font-family:'Inter',sans-serif; font-size:0.9rem; width:100%; padding:0.8rem 0; }
+    .hero-search-input input::placeholder { color:rgba(255,255,255,0.3); }
+    .btn-hero-search { padding:0.8rem 1.6rem; background:var(--blue); color:#fff; border:none; border-radius:12px; font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:700; cursor:pointer; transition:background 0.2s; white-space:nowrap; }
+    .btn-hero-search:hover { background:var(--blue-l); }
+
+    /* Industry quick filters */
+    .industry-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.5rem; }
+    .ind-pill { padding:6px 16px; border:1px solid rgba(255,255,255,0.15); border-radius:100px; color:rgba(255,255,255,0.6); font-size:0.8rem; font-weight:500; cursor:pointer; transition:all 0.2s; background:none; font-family:'Inter',sans-serif; }
+    .ind-pill:hover, .ind-pill.active { background:rgba(37,99,235,0.25); border-color:rgba(37,99,235,0.5); color:#fff; }
+
+    /* ── STATS STRIP ── */
+    .stats-strip { background:#fff; border-bottom:1px solid var(--border); padding:1.5rem 5%; display:grid; grid-template-columns:repeat(4,1fr); }
+    .stat-cell { text-align:center; padding:0.5rem; border-right:1px solid var(--border); }
+    .stat-cell:last-child { border-right:none; }
+    .stat-cell-num { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:var(--navy); line-height:1; }
+    .stat-cell-num span { color:var(--blue); }
+    .stat-cell-lbl { font-size:0.78rem; color:var(--slate); margin-top:4px; }
+
+    /* ── BODY LAYOUT ── */
+    .page-body { display:grid; grid-template-columns:260px 1fr; gap:1.5rem; padding:2rem 5% 5rem; max-width:1400px; margin:0 auto; align-items:start; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { position:sticky; top:86px; background:#fff; border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+    .sidebar-header { display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.25rem; border-bottom:1px solid var(--border); }
+    .sidebar-header h3 { font-family:'Syne',sans-serif; font-size:0.88rem; font-weight:700; color:var(--navy); }
+    .sidebar-reset { background:none; border:none; cursor:pointer; font-size:0.75rem; color:var(--blue); font-family:'Inter',sans-serif; font-weight:500; }
+    .filter-section { padding:1.1rem 1.25rem; border-bottom:1px solid var(--border); }
+    .filter-section:last-child { border-bottom:none; }
+    .filter-section-head { display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-bottom:0.9rem; user-select:none; }
+    .filter-section-head h4 { font-size:0.75rem; font-weight:700; color:var(--navy); letter-spacing:0.04em; text-transform:uppercase; }
+    .fchev { width:15px; height:15px; stroke:var(--slate); fill:none; stroke-width:2; transition:transform 0.2s; }
+    .filter-section.collapsed .fchev { transform:rotate(-90deg); }
+    .filter-section.collapsed .filter-body { display:none; }
+    .filter-list { display:flex; flex-direction:column; gap:7px; }
+    .filter-item { display:flex; align-items:center; justify-content:space-between; }
+    .filter-item label { display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--navy); cursor:pointer; flex:1; }
+    .filter-item input[type="checkbox"] { width:15px; height:15px; accent-color:var(--blue); cursor:pointer; flex-shrink:0; }
+    .fc { font-size:0.7rem; color:var(--slate); background:#f1f5f9; border-radius:100px; padding:1px 7px; font-weight:500; }
+    .rating-row { display:flex; align-items:center; gap:6px; cursor:pointer; padding:5px 0; }
+    .stars { color:var(--amber); font-size:0.85rem; letter-spacing:1px; }
+    .rating-label { font-size:0.8rem; color:var(--slate); }
+    .rating-row:hover .rating-label { color:var(--navy); }
+    .rating-row input { accent-color:var(--blue); }
+
+    /* ── MAIN CONTENT ── */
+    .main-col { min-width:0; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; gap:1rem; flex-wrap:wrap; }
+    .toolbar-left { display:flex; align-items:center; gap:1rem; }
+    .results-count { font-size:0.88rem; color:var(--slate); }
+    .results-count strong { color:var(--navy); font-weight:700; }
+    .view-toggle { display:flex; gap:4px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:3px; }
+    .vt-btn { width:32px; height:32px; border:none; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:none; transition:background 0.2s; }
+    .vt-btn svg { width:15px; height:15px; stroke:var(--slate); fill:none; stroke-width:2; }
+    .vt-btn.active { background:var(--blue); }
+    .vt-btn.active svg { stroke:#fff; }
+    .vt-btn:not(.active):hover { background:#f1f5f9; }
+    .sort-select { border:1px solid var(--border); border-radius:8px; padding:0.45rem 2rem 0.45rem 0.75rem; font-family:'Inter',sans-serif; font-size:0.82rem; color:var(--navy); background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 8px center; appearance:none; outline:none; cursor:pointer; }
+
+    /* ── FEATURED COMPANIES BANNER ── */
+    .featured-banner { background:linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius:16px; padding:1.5rem 2rem; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .fb-text h3 { font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; color:#fff; margin-bottom:4px; }
+    .fb-text p { font-size:0.8rem; color:rgba(255,255,255,0.5); }
+    .fb-logos { display:flex; gap:10px; }
+    .fb-logo { width:40px; height:40px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:0.8rem; border:1px solid rgba(255,255,255,0.15); }
+    .fbl-1 { background:#e8f0fe; color:#1a73e8; }
+    .fbl-2 { background:#f3e8fd; color:#8b5cf6; }
+    .fbl-3 { background:#e6f4ea; color:#16a34a; }
+    .fbl-4 { background:#fff3e0; color:#f59e0b; }
+    .fbl-5 { background:#fce4ec; color:#e91e63; }
+    .btn-featured { padding:0.6rem 1.25rem; background:var(--amber); color:#fff; border:none; border-radius:9px; font-family:'Inter',sans-serif; font-size:0.82rem; font-weight:700; cursor:pointer; white-space:nowrap; text-decoration:none; display:inline-block; transition:background 0.2s; }
+    .btn-featured:hover { background:#d97706; }
+
+    /* ── COMPANY GRID ── */
+    .companies-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem; }
+    .companies-list { display:flex; flex-direction:column; gap:0.9rem; }
+
+    /* ── COMPANY CARD (GRID) ── */
+    .co-card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:1.5rem; transition:box-shadow 0.25s, transform 0.2s, border-color 0.25s; cursor:pointer; position:relative; }
+    .co-card:hover { box-shadow:0 8px 32px rgba(0,0,0,0.08); transform:translateY(-3px); border-color:var(--blue); }
+    .co-card.featured-co { border-color:var(--amber); }
+    .co-card-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem; }
+    .co-logo { width:54px; height:54px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:1rem; flex-shrink:0; }
+    .cl1{background:#e8f0fe;color:#1a73e8;} .cl2{background:#fce8e6;color:#ea4335;}
+    .cl3{background:#f3e8fd;color:#8b5cf6;} .cl4{background:#e6f4ea;color:#16a34a;}
+    .cl5{background:#fff3e0;color:#f59e0b;} .cl6{background:#fce4ec;color:#e91e63;}
+    .cl7{background:#e0f7fa;color:#0097a7;} .cl8{background:#f1f8e9;color:#558b2f;}
+    .cl9{background:#ede9fe;color:#6d28d9;} .cl10{background:#fff1f2;color:#e11d48;}
+    .cl11{background:#f0fdf4;color:#15803d;} .cl12{background:#fefce8;color:#a16207;}
+    .co-card-badges { display:flex; flex-direction:column; gap:5px; align-items:flex-end; }
+    .badge-hiring { padding:3px 9px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:100px; color:#16a34a; font-size:0.68rem; font-weight:700; }
+    .badge-featured-co { padding:3px 9px; background:#fffbeb; border:1px solid #fde68a; border-radius:100px; color:#d97706; font-size:0.68rem; font-weight:700; }
+    .badge-remote-first { padding:3px 9px; background:var(--blue-xl); border:1px solid #bfdbfe; border-radius:100px; color:var(--blue); font-size:0.68rem; font-weight:700; }
+    .co-name { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:800; color:var(--navy); margin-bottom:3px; display:flex; align-items:center; gap:7px; }
+    .co-verified { width:16px; height:16px; background:var(--blue); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .co-verified svg { width:9px; height:9px; fill:none; stroke:#fff; stroke-width:3; }
+    .co-industry { font-size:0.78rem; color:var(--slate); margin-bottom:0.85rem; }
+    .co-desc { font-size:0.81rem; color:var(--slate); line-height:1.65; margin-bottom:1rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .co-stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-bottom:1rem; }
+    .co-stat { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.6rem; text-align:center; }
+    .co-stat-val { font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:800; color:var(--navy); line-height:1; }
+    .co-stat-lbl { font-size:0.65rem; color:var(--slate); margin-top:2px; }
+    .co-tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:1rem; }
+    .co-tag { padding:3px 9px; border-radius:6px; font-size:0.7rem; font-weight:500; }
+    .ct-blue { background:var(--blue-xl); color:var(--blue); }
+    .ct-green { background:#f0fdf4; color:#16a34a; }
+    .ct-purple { background:#f5f3ff; color:#7c3aed; }
+    .ct-gray { background:#f1f5f9; color:var(--slate); }
+    .co-card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid var(--border); gap:0.75rem; }
+    .co-rating { display:flex; align-items:center; gap:5px; }
+    .co-rating .stars { font-size:0.78rem; color:var(--amber); }
+    .co-rating span { font-size:0.78rem; color:var(--slate); }
+    .co-open-jobs { font-size:0.78rem; color:var(--green); font-weight:700; }
+    .btn-view-jobs { padding:7px 16px; background:var(--navy); color:#fff; border:none; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:700; cursor:pointer; transition:background 0.2s; text-decoration:none; display:inline-block; }
+    .btn-view-jobs:hover { background:var(--blue); }
+
+    /* ── LIST VIEW CARD ── */
+    .co-list-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:1.3rem 1.5rem; display:flex; align-items:center; gap:1.25rem; transition:box-shadow 0.2s, transform 0.2s, border-color 0.2s; cursor:pointer; }
+    .co-list-card:hover { box-shadow:0 6px 24px rgba(0,0,0,0.07); transform:translateY(-2px); border-color:var(--blue); }
+    .lc-logo { width:54px; height:54px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:1rem; flex-shrink:0; }
+    .lc-main { flex:1; min-width:0; }
+    .lc-name-row { display:flex; align-items:center; gap:8px; margin-bottom:3px; flex-wrap:wrap; }
+    .lc-name { font-family:'Syne',sans-serif; font-size:0.98rem; font-weight:800; color:var(--navy); }
+    .lc-industry { font-size:0.78rem; color:var(--slate); margin-bottom:6px; }
+    .lc-tags { display:flex; flex-wrap:wrap; gap:5px; }
+    .lc-right { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+    .lc-stats { display:flex; gap:1.5rem; }
+    .lc-stat { text-align:center; }
+    .lc-stat-val { font-family:'Syne',sans-serif; font-size:0.9rem; font-weight:800; color:var(--navy); line-height:1; }
+    .lc-stat-lbl { font-size:0.67rem; color:var(--slate); }
+
+    /* ── PAGINATION ── */
+    .pagination { display:flex; align-items:center; justify-content:space-between; margin-top:2rem; padding:1rem 0; border-top:1px solid var(--border); flex-wrap:wrap; gap:1rem; }
+    .pagination-info { font-size:0.82rem; color:var(--slate); }
+    .pagination-pages { display:flex; gap:4px; align-items:center; }
+    .page-btn { width:36px; height:36px; border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:0.82rem; font-weight:500; color:var(--slate); cursor:pointer; background:none; transition:all 0.2s; font-family:'Inter',sans-serif; }
+    .page-btn:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-xl); }
+    .page-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; font-weight:700; }
+    .page-btn.nav-btn { width:auto; padding:0 12px; display:flex; align-items:center; gap:4px; }
+    .page-btn.nav-btn svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; }
+    .page-ellipsis { color:var(--slate); padding:0 4px; font-size:0.82rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1100px) { .companies-grid { grid-template-columns:1fr; } }
+    @media (max-width:900px) { .page-body { grid-template-columns:1fr; } .sidebar { position:static; } nav .nav-links { display:none; } .stats-strip { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:560px) { .hero-search { flex-direction:column; } .featured-banner { flex-direction:column; } .lc-stats { display:none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <span>Talent<em>Bridge</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="jobs.html">Find Jobs</a></li>
+    <li><a href="companies.html" class="active">Companies</a></li>
+    <li><a href="candidates.html">Candidates</a></li>
+    <li><a href="index.html#how-it-works">How It Works</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-outline-nav">Sign In</a>
+    <a href="register.html" class="btn-primary-nav">Post a Job</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep">›</span>
+      <span style="color:rgba(255,255,255,0.65)">Browse Companies</span>
+    </div>
+    <h1>Discover <span>World-Class</span><br/>Companies Hiring Now</h1>
+    <p>Explore <strong>12,400+</strong> verified companies across every industry. Find the culture, mission, and team that's right for you.</p>
+    <div class="hero-search">
+      <div class="hero-search-input">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search company name or industry…" id="co-search-input" />
+      </div>
+      <button class="btn-hero-search" onclick="doSearch()">Search</button>
+    </div>
+    <div class="industry-pills">
+      <button class="ind-pill active" onclick="filterIndustry(this,'All')">All Industries</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'Technology')">Technology</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'Finance')">Finance</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'Healthcare')">Healthcare</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'E-Commerce')">E-Commerce</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'AI & ML')">AI & ML</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'Design')">Design Tools</button>
+      <button class="ind-pill" onclick="filterIndustry(this,'SaaS')">SaaS</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-cell"><div class="stat-cell-num">12<span>K+</span></div><div class="stat-cell-lbl">Companies Listed</div></div>
+  <div class="stat-cell"><div class="stat-cell-num">48<span>K+</span></div><div class="stat-cell-lbl">Open Positions</div></div>
+  <div class="stat-cell"><div class="stat-cell-num">94<span>%</span></div><div class="stat-cell-lbl">Verified Profiles</div></div>
+  <div class="stat-cell"><div class="stat-cell-num">4.6<span>★</span></div><div class="stat-cell-lbl">Avg. Glassdoor Rating</div></div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Filters</h3>
+      <button class="sidebar-reset" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <!-- Industry -->
+    <div class="filter-section" id="fs-industry">
+      <div class="filter-section-head" onclick="toggleSection('fs-industry')">
+        <h4>Industry</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="filter-body filter-list">
+        <div class="filter-item"><label><input type="checkbox" checked> Technology</label><span class="fc">3,840</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Finance & Fintech</label><span class="fc">1,220</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Healthcare</label><span class="fc">980</span></div>
+        <div class="filter-item"><label><input type="checkbox"> E-Commerce & Retail</label><span class="fc">740</span></div>
+        <div class="filter-item"><label><input type="checkbox"> AI & Machine Learning</label><span class="fc">620</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Design Tools & Creative</label><span class="fc">310</span></div>
+        <div class="filter-item"><label><input type="checkbox"> SaaS & Cloud</label><span class="fc">1,650</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Media & Entertainment</label><span class="fc">480</span></div>
+      </div>
+    </div>
+
+    <!-- Company Size -->
+    <div class="filter-section" id="fs-size">
+      <div class="filter-section-head" onclick="toggleSection('fs-size')">
+        <h4>Company Size</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="filter-body filter-list">
+        <div class="filter-item"><label><input type="checkbox"> Startup (1–50)</label><span class="fc">2,100</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Growth (51–200)</label><span class="fc">3,400</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Mid-size (201–1000)</label><span class="fc">4,200</span></div>
+        <div class="filter-item"><label><input type="checkbox" checked> Enterprise (1000+)</label><span class="fc">2,700</span></div>
+      </div>
+    </div>
+
+    <!-- Work Mode -->
+    <div class="filter-section" id="fs-mode">
+      <div class="filter-section-head" onclick="toggleSection('fs-mode')">
+        <h4>Work Policy</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="filter-body filter-list">
+        <div class="filter-item"><label><input type="checkbox" checked> Remote-first</label><span class="fc">4,200</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Hybrid</label><span class="fc">5,800</span></div>
+        <div class="filter-item"><label><input type="checkbox"> On-site</label><span class="fc">2,400</span></div>
+      </div>
+    </div>
+
+    <!-- Glassdoor Rating -->
+    <div class="filter-section" id="fs-rating">
+      <div class="filter-section-head" onclick="toggleSection('fs-rating')">
+        <h4>Glassdoor Rating</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="filter-body">
+        <div class="rating-row"><input type="radio" name="rating" checked /><span class="stars">★★★★★</span><span class="rating-label">4.5 & above</span></div>
+        <div class="rating-row"><input type="radio" name="rating" /><span class="stars">★★★★☆</span><span class="rating-label">4.0 & above</span></div>
+        <div class="rating-row"><input type="radio" name="rating" /><span class="stars">★★★☆☆</span><span class="rating-label">3.5 & above</span></div>
+        <div class="rating-row"><input type="radio" name="rating" /><span class="rating-label">Any rating</span></div>
+      </div>
+    </div>
+
+    <!-- Location -->
+    <div class="filter-section" id="fs-loc">
+      <div class="filter-section-head" onclick="toggleSection('fs-loc')">
+        <h4>Headquarters</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="filter-body filter-list">
+        <div class="filter-item"><label><input type="checkbox" checked> San Francisco, CA</label><span class="fc">1,840</span></div>
+        <div class="filter-item"><label><input type="checkbox"> New York, NY</label><span class="fc">1,620</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Austin, TX</label><span class="fc">640</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Seattle, WA</label><span class="fc">780</span></div>
+        <div class="filter-item"><label><input type="checkbox"> London, UK</label><span class="fc">920</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Remote / Distributed</label><span class="fc">2,400</span></div>
+      </div>
+    </div>
+
+    <!-- Hiring Status -->
+    <div class="filter-section" id="fs-hiring">
+      <div class="filter-section-head" onclick="toggleSection('fs-hiring')">
+        <h4>Hiring Status</h4>
+        <svg class="fchev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="filter-body filter-list">
+        <div class="filter-item"><label><input type="checkbox" checked> Actively Hiring</label><span class="fc">8,200</span></div>
+        <div class="filter-item"><label><input type="checkbox"> Featured Employers</label><span class="fc">240</span></div>
+        <div class="filter-item"><label><input type="checkbox"> New on TalentBridge</label><span class="fc">380</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-col">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="results-count"><strong>1,284</strong> companies found</div>
+        <div class="view-toggle">
+          <button class="vt-btn active" id="grid-view-btn" onclick="setView('grid')" title="Grid view">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="vt-btn" id="list-view-btn" onclick="setView('list')" title="List view">
+            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <select class="sort-select">
+        <option>Most Relevant</option>
+        <option>Most Jobs</option>
+        <option>Highest Rated</option>
+        <option>Newest Listed</option>
+        <option>Company A–Z</option>
+      </select>
+    </div>
+
+    <!-- Featured Banner -->
+    <div class="featured-banner">
+      <div class="fb-text">
+        <h3>⭐ Featured Employers</h3>
+        <p>Top companies paying to connect with the best talent on TalentBridge</p>
+      </div>
+      <div class="fb-logos">
+        <div class="fb-logo fbl-1">G</div>
+        <div class="fb-logo fbl-2">Sp</div>
+        <div class="fb-logo fbl-3">St</div>
+        <div class="fb-logo fbl-4">Ab</div>
+        <div class="fb-logo fbl-5">Li</div>
+      </div>
+      <a href="#" class="btn-featured">View All Featured</a>
+    </div>
+
+    <!-- Company Cards Grid -->
+    <div class="companies-grid" id="companies-container">
+
+      <!-- Card 1 — Google -->
+      <div class="co-card featured-co">
+        <div class="co-card-top">
+          <div class="co-logo cl1">G</div>
+          <div class="co-card-badges">
+            <span class="badge-featured-co">⭐ Featured</span>
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">Google <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">Technology · Mountain View, CA</div>
+        <div class="co-desc">Google's mission is to organize the world's information and make it universally accessible and useful. We build products used by billions daily.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">140K+</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.4★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">312</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Remote OK</span>
+          <span class="co-tag ct-green">Top Benefits</span>
+          <span class="co-tag ct-purple">Design-led</span>
+          <span class="co-tag ct-gray">1998</span>
+        </div>
+        <div class="co-card-footer">
+          <div>
+            <div class="co-rating"><span class="stars">★★★★★</span><span>4.4 (62k reviews)</span></div>
+          </div>
+          <a href="google-jobs.html" class="btn-view-jobs">312 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 2 — Spotify -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl3">Sp</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+            <span class="badge-remote-first">Remote-first</span>
+          </div>
+        </div>
+        <div class="co-name">Spotify <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">Music & Audio Technology · Stockholm / New York</div>
+        <div class="co-desc">Spotify is a digital music, podcast, and video service that gives you access to millions of songs from artists all over the world.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">9,800</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.1★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">87</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Remote-first</span>
+          <span class="co-tag ct-green">Equity</span>
+          <span class="co-tag ct-gray">2006</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★☆</span><span>4.1 (8.2k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">87 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 3 — Stripe -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl4">St</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">Stripe <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">Fintech & Payments · San Francisco, CA</div>
+        <div class="co-desc">Stripe builds economic infrastructure for the internet. Businesses of every size use our software to accept payments and manage their businesses online.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">8,000</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.3★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">124</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Hybrid</span>
+          <span class="co-tag ct-green">RSUs</span>
+          <span class="co-tag ct-purple">API-first</span>
+          <span class="co-tag ct-gray">2010</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.3 (4.1k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">124 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 4 — Notion -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl2">Nb</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+            <span class="badge-remote-first">Remote-first</span>
+          </div>
+        </div>
+        <div class="co-name">Notion</div>
+        <div class="co-industry">Productivity & SaaS · San Francisco, CA</div>
+        <div class="co-desc">Notion is a single space where you can think, write, and plan. Capture thoughts, manage projects, or even run an entire company.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">800</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.6★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">43</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">100% Remote</span>
+          <span class="co-tag ct-green">Top Rated</span>
+          <span class="co-tag ct-gray">2016</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.6 (1.2k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">43 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 5 — Airbnb -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl5">Ab</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">Airbnb <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">Travel & Hospitality · San Francisco, CA</div>
+        <div class="co-desc">Airbnb is an online marketplace that connects people who want to rent out their homes with people looking for accommodations in that locale.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">6,100</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.0★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">58</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Hybrid</span>
+          <span class="co-tag ct-green">Stock Options</span>
+          <span class="co-tag ct-gray">2008</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★☆</span><span>4.0 (7.5k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">58 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 6 — Figma -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl8">Fig</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">Figma <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">Design Tools · San Francisco, CA</div>
+        <div class="co-desc">Figma is a collaborative web application for interface design, with additional offline features enabled by desktop applications for macOS and Windows.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">1,200</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.7★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">71</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Hybrid</span>
+          <span class="co-tag ct-green">Top Rated</span>
+          <span class="co-tag ct-purple">Design-led</span>
+          <span class="co-tag ct-gray">2012</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.7 (2.1k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">71 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 7 — Vercel -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl7">Ve</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+            <span class="badge-remote-first">Remote-first</span>
+          </div>
+        </div>
+        <div class="co-name">Vercel</div>
+        <div class="co-industry">Developer Tools & Cloud · Remote, Worldwide</div>
+        <div class="co-desc">Vercel is the platform for frontend developers, providing the speed and reliability innovators need to create at the moment of inspiration.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">500+</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.8★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">34</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">100% Remote</span>
+          <span class="co-tag ct-purple">Dev-first</span>
+          <span class="co-tag ct-gray">2015</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.8 (620 reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">34 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 8 — Linear -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl6">Li</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+            <span class="badge-remote-first">Remote-first</span>
+          </div>
+        </div>
+        <div class="co-name">Linear</div>
+        <div class="co-industry">Project Management SaaS · Remote, US/EU</div>
+        <div class="co-desc">Linear is the project management tool built for high-performance teams. Designed to be fast, focused, and beautifully simple.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">120</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.9★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">18</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">100% Remote</span>
+          <span class="co-tag ct-green">Equity</span>
+          <span class="co-tag ct-gray">2019</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.9 (310 reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">18 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 9 — Shopify -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl11">Sh</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+            <span class="badge-remote-first">Remote-first</span>
+          </div>
+        </div>
+        <div class="co-name">Shopify <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">E-Commerce · Ottawa, Canada / Remote</div>
+        <div class="co-desc">Shopify is a commerce platform that allows anyone to set up an online store and sell their products. Merchants can also sell their products in person.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">10K+</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.2★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">98</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Digital by Default</span>
+          <span class="co-tag ct-green">RSUs</span>
+          <span class="co-tag ct-gray">2006</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★☆</span><span>4.2 (12k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">98 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 10 — Anthropic -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl9">An</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">Anthropic</div>
+        <div class="co-industry">AI Safety & Research · San Francisco, CA</div>
+        <div class="co-desc">Anthropic is an AI safety company working to build reliable, interpretable, and steerable AI systems. We believe AI safety is one of the most important problems of our time.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">400+</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.8★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">29</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Hybrid</span>
+          <span class="co-tag ct-purple">AI Research</span>
+          <span class="co-tag ct-green">Mission-driven</span>
+          <span class="co-tag ct-gray">2021</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.8 (180 reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">29 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 11 — OpenAI -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl12">Oa</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">OpenAI <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">AI Research & Products · San Francisco, CA</div>
+        <div class="co-desc">OpenAI is an AI research and deployment company. Our mission is to ensure that artificial general intelligence benefits all of humanity.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">1,500+</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.5★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">64</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Hybrid</span>
+          <span class="co-tag ct-purple">Cutting-edge AI</span>
+          <span class="co-tag ct-gray">2015</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.5 (840 reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">64 Open Jobs →</a>
+        </div>
+      </div>
+
+      <!-- Card 12 — Datadog -->
+      <div class="co-card">
+        <div class="co-card-top">
+          <div class="co-logo cl10">Dd</div>
+          <div class="co-card-badges">
+            <span class="badge-hiring">● Hiring</span>
+          </div>
+        </div>
+        <div class="co-name">Datadog <span class="co-verified"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+        <div class="co-industry">Cloud Monitoring & SaaS · New York, NY</div>
+        <div class="co-desc">Datadog is the monitoring and analytics platform for developers, IT operations teams and business users in the cloud age.</div>
+        <div class="co-stats-row">
+          <div class="co-stat"><div class="co-stat-val">5,200</div><div class="co-stat-lbl">Employees</div></div>
+          <div class="co-stat"><div class="co-stat-val">4.3★</div><div class="co-stat-lbl">Glassdoor</div></div>
+          <div class="co-stat"><div class="co-stat-val">112</div><div class="co-stat-lbl">Open Jobs</div></div>
+        </div>
+        <div class="co-tags">
+          <span class="co-tag ct-blue">Hybrid</span>
+          <span class="co-tag ct-green">RSUs</span>
+          <span class="co-tag ct-gray">2010</span>
+        </div>
+        <div class="co-card-footer">
+          <div class="co-rating"><span class="stars">★★★★★</span><span>4.3 (3.4k reviews)</span></div>
+          <a href="jobs.html" class="btn-view-jobs">112 Open Jobs →</a>
+        </div>
+      </div>
+
+    </div><!-- /companies-container -->
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <div class="pagination-info">Showing <strong>1–12</strong> of <strong>1,284</strong> companies</div>
+      <div class="pagination-pages">
+        <button class="page-btn nav-btn" onclick="changePage(currentPage-1)">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg> Prev
+        </button>
+        <button class="page-btn active" onclick="changePage(1)">1</button>
+        <button class="page-btn" onclick="changePage(2)">2</button>
+        <button class="page-btn" onclick="changePage(3)">3</button>
+        <button class="page-btn" onclick="changePage(4)">4</button>
+        <span class="page-ellipsis">…</span>
+        <button class="page-btn" onclick="changePage(107)">107</button>
+        <button class="page-btn nav-btn" onclick="changePage(currentPage+1)">
+          Next <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /page-body -->
+
+<script>
+  let currentPage = 1;
+  let currentView = 'grid';
+
+  function toggleSection(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function setView(type) {
+    const c = document.getElementById('companies-container');
+    const gb = document.getElementById('grid-view-btn');
+    const lb = document.getElementById('list-view-btn');
+    currentView = type;
+    if (type === 'list') {
+      c.classList.remove('companies-grid');
+      c.classList.add('companies-list');
+      lb.classList.add('active'); gb.classList.remove('active');
+    } else {
+      c.classList.remove('companies-list');
+      c.classList.add('companies-grid');
+      gb.classList.add('active'); lb.classList.remove('active');
+    }
+  }
+
+  function filterIndustry(btn, industry) {
+    document.querySelectorAll('.ind-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function doSearch() {
+    const val = document.getElementById('co-search-input').value.trim();
+    if (val) console.log('Searching:', val);
+  }
+
+  function resetFilters() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    document.querySelectorAll('input[type="radio"]').forEach(rb => rb.checked = false);
+  }
+
+  function changePage(p) {
+    if (p < 1 || p > 107) return;
+    currentPage = p;
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      const n = parseInt(btn.textContent);
+      if (!isNaN(n)) btn.classList.toggle('active', n === p);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+  });
+
+  document.getElementById('co-search-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+</script>
+</body>
+</html>

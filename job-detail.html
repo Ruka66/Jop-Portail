@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senior Product Designer — Google · TalentBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:#0A0F2C; --navy2:#111827; --blue:#2563EB; --blue-l:#3B82F6;
+      --blue-xl:#EFF6FF; --amber:#F59E0B; --white:#F8FAFF;
+      --slate:#64748B; --slate-l:#CBD5E1; --border:#E2E8F0; --card:#FFFFFF;
+      --green:#16a34a; --green-l:#f0fdf4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); line-height: 1.6; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 5%; height:70px; background:rgba(10,15,44,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.07); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo .logo-icon { width:36px; height:36px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .nav-logo .logo-icon svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2; }
+    .nav-logo span { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:#fff; letter-spacing:-0.02em; }
+    .nav-logo span em { color:var(--amber); font-style:normal; }
+    .nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.88rem; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:#fff; }
+    .nav-cta { display:flex; gap:0.75rem; align-items:center; }
+    .btn-outline-nav { padding:0.45rem 1.1rem; border:1px solid rgba(255,255,255,0.25); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:500; transition:all 0.2s; }
+    .btn-outline-nav:hover { border-color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.06); }
+    .btn-primary-nav { padding:0.45rem 1.25rem; background:var(--blue); border-radius:8px; color:#fff; text-decoration:none; font-size:0.875rem; font-weight:600; transition:background 0.2s; }
+    .btn-primary-nav:hover { background:var(--blue-l); }
+
+    /* ── PAGE HERO ── */
+    .page-hero { background:var(--navy); padding:90px 5% 0; }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:0.79rem; color:rgba(255,255,255,0.4); padding-top:20px; margin-bottom:1.5rem; flex-wrap:wrap; }
+    .breadcrumb a { color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.2s; }
+    .breadcrumb a:hover { color:rgba(255,255,255,0.75); }
+    .breadcrumb span.sep { color:rgba(255,255,255,0.2); }
+
+    .job-hero-card {
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.09);
+      border-radius:20px 20px 0 0;
+      padding:2rem 2.5rem 2.5rem;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:1.5rem;
+      align-items:start;
+    }
+    .jhc-left { display:flex; gap:1.4rem; align-items:flex-start; }
+    .company-logo-lg {
+      width:72px; height:72px; border-radius:16px;
+      background:#e8f0fe; color:#1a73e8;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem;
+      flex-shrink:0;
+    }
+    .jhc-info {}
+    .jhc-company-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+    .jhc-company-name { font-size:0.88rem; color:rgba(255,255,255,0.6); font-weight:500; }
+    .verified-badge { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; background:var(--blue); border-radius:50%; flex-shrink:0; }
+    .verified-badge svg { width:9px; height:9px; fill:none; stroke:#fff; stroke-width:3; }
+    .badge-featured { padding:3px 10px; background:rgba(245,158,11,0.18); border:1px solid rgba(245,158,11,0.4); border-radius:100px; color:var(--amber); font-size:0.7rem; font-weight:700; letter-spacing:0.04em; }
+    .badge-new-role { padding:3px 10px; background:rgba(37,99,235,0.2); border:1px solid rgba(37,99,235,0.4); border-radius:100px; color:var(--blue-l); font-size:0.7rem; font-weight:700; }
+    .jhc-title { font-family:'Syne',sans-serif; font-size:clamp(1.5rem,2.5vw,2rem); font-weight:800; color:#fff; letter-spacing:-0.02em; line-height:1.2; margin-bottom:1rem; }
+    .jhc-meta-row { display:flex; flex-wrap:wrap; gap:1.2rem; }
+    .jhc-meta-item { display:flex; align-items:center; gap:6px; font-size:0.82rem; color:rgba(255,255,255,0.55); }
+    .jhc-meta-item svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; flex-shrink:0; }
+    .jhc-meta-item strong { color:rgba(255,255,255,0.85); font-weight:600; }
+
+    .jhc-right { display:flex; flex-direction:column; align-items:flex-end; gap:1rem; }
+    .jhc-salary-block { text-align:right; }
+    .jhc-salary { font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:#fff; line-height:1; }
+    .jhc-salary-note { font-size:0.76rem; color:rgba(255,255,255,0.4); margin-top:4px; }
+    .jhc-actions { display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+    .btn-apply-hero { padding:0.9rem 2rem; background:var(--blue); color:#fff; border:none; border-radius:11px; font-family:'Inter',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all 0.2s; white-space:nowrap; min-width:160px; text-align:center; }
+    .btn-apply-hero:hover { background:var(--blue-l); transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,99,235,0.35); }
+    .btn-save-hero { padding:0.75rem 1.5rem; border:1px solid rgba(255,255,255,0.2); border-radius:11px; background:none; color:rgba(255,255,255,0.75); font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all 0.2s; white-space:nowrap; }
+    .btn-save-hero svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; }
+    .btn-save-hero:hover { border-color:rgba(255,255,255,0.5); color:#fff; }
+    .btn-save-hero.saved { border-color:var(--amber); color:var(--amber); }
+    .btn-save-hero.saved svg { fill:var(--amber); stroke:var(--amber); }
+    .jhc-deadline { font-size:0.75rem; color:rgba(255,255,255,0.3); text-align:right; }
+    .jhc-deadline span { color:rgba(245,158,11,0.8); }
+
+    /* Stat strip */
+    .stat-strip {
+      display:flex; gap:0;
+      padding:0 2.5rem;
+      border-top:1px solid rgba(255,255,255,0.07);
+      margin-top:1.5rem;
+    }
+    .strip-stat {
+      flex:1; padding:1.1rem 0; display:flex; flex-direction:column; gap:4px;
+      border-right:1px solid rgba(255,255,255,0.07);
+    }
+    .strip-stat:last-child { border-right:none; }
+    .strip-stat-label { font-size:0.72rem; color:rgba(255,255,255,0.35); font-weight:500; text-transform:uppercase; letter-spacing:0.06em; }
+    .strip-stat-value { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:6px; }
+    .strip-stat-value .dot { width:8px; height:8px; border-radius:50%; }
+    .dot-green { background:#22c55e; } .dot-amber { background:var(--amber); } .dot-blue { background:var(--blue-l); }
+
+    /* ── BODY LAYOUT ── */
+    .page-body { display:grid; grid-template-columns:1fr 340px; gap:2rem; padding:2.5rem 5% 5rem; max-width:1400px; margin:0 auto; align-items:start; }
+
+    /* ── MAIN CONTENT ── */
+    .main-col { min-width:0; display:flex; flex-direction:column; gap:1.5rem; }
+
+    .content-card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:2rem; }
+    .content-card h2 { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; color:var(--navy); margin-bottom:1.25rem; display:flex; align-items:center; gap:10px; }
+    .content-card h2 .icon { width:32px; height:32px; border-radius:8px; background:var(--blue-xl); display:flex; align-items:center; justify-content:center; }
+    .content-card h2 .icon svg { width:16px; height:16px; fill:none; stroke:var(--blue); stroke-width:2; }
+
+    /* Description */
+    .job-description p { font-size:0.9rem; color:var(--slate); line-height:1.8; margin-bottom:1rem; }
+    .job-description p:last-child { margin-bottom:0; }
+    .job-description h3 { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; color:var(--navy); margin:1.5rem 0 0.75rem; }
+    .job-description ul { list-style:none; display:flex; flex-direction:column; gap:8px; padding:0; }
+    .job-description ul li { display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:var(--slate); line-height:1.6; }
+    .job-description ul li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--blue); margin-top:7px; flex-shrink:0; }
+
+    /* Skills */
+    .skills-grid { display:flex; flex-wrap:wrap; gap:8px; }
+    .skill-chip { padding:7px 14px; border-radius:8px; font-size:0.8rem; font-weight:600; display:flex; align-items:center; gap:6px; }
+    .skill-chip .level-dot { width:7px; height:7px; border-radius:50%; }
+    .sc-blue { background:var(--blue-xl); color:var(--blue); }
+    .sc-purple { background:#f5f3ff; color:#7c3aed; }
+    .sc-green { background:#f0fdf4; color:#16a34a; }
+    .sc-gray { background:#f1f5f9; color:var(--slate); }
+    .sc-orange { background:#fff7ed; color:#ea6c00; }
+    .ld-expert { background:#16a34a; }
+    .ld-advanced { background:var(--blue); }
+    .ld-intermediate { background:var(--amber); }
+
+    /* Requirements */
+    .req-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .req-item { display:flex; align-items:flex-start; gap:12px; padding:1rem; background:var(--white); border:1px solid var(--border); border-radius:10px; }
+    .req-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .req-icon svg { width:18px; height:18px; fill:none; stroke-width:2; }
+    .ri-blue { background:var(--blue-xl); } .ri-blue svg { stroke:var(--blue); }
+    .ri-green { background:#f0fdf4; } .ri-green svg { stroke:#16a34a; }
+    .ri-purple { background:#f5f3ff; } .ri-purple svg { stroke:#7c3aed; }
+    .ri-amber { background:#fffbeb; } .ri-amber svg { stroke:var(--amber); }
+    .req-text strong { display:block; font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:2px; }
+    .req-text span { font-size:0.78rem; color:var(--slate); }
+
+    /* Benefits */
+    .benefits-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; }
+    .benefit-item { padding:1rem; background:var(--white); border:1px solid var(--border); border-radius:10px; text-align:center; }
+    .benefit-emoji { font-size:1.4rem; margin-bottom:6px; }
+    .benefit-name { font-size:0.78rem; font-weight:700; color:var(--navy); margin-bottom:2px; }
+    .benefit-desc { font-size:0.72rem; color:var(--slate); line-height:1.4; }
+
+    /* Interview Process */
+    .process-steps { display:flex; flex-direction:column; gap:0; }
+    .process-step { display:flex; gap:1rem; position:relative; padding-bottom:1.25rem; }
+    .process-step:last-child { padding-bottom:0; }
+    .ps-left { display:flex; flex-direction:column; align-items:center; }
+    .ps-num { width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; z-index:1; }
+    .ps-line { width:2px; flex:1; background:var(--border); margin-top:4px; }
+    .process-step:last-child .ps-line { display:none; }
+    .ps-content { padding-top:5px; padding-bottom:4px; }
+    .ps-title { font-size:0.9rem; font-weight:700; color:var(--navy); margin-bottom:3px; }
+    .ps-desc { font-size:0.82rem; color:var(--slate); line-height:1.6; }
+    .ps-duration { display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; color:var(--blue); font-weight:600; background:var(--blue-xl); padding:2px 8px; border-radius:100px; margin-top:5px; }
+
+    /* Apply form */
+    .apply-section { background:#fff; border:1px solid var(--border); border-radius:16px; padding:2rem; }
+    .apply-section h2 { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; color:var(--navy); margin-bottom:0.4rem; }
+    .apply-section .apply-sub { font-size:0.84rem; color:var(--slate); margin-bottom:1.5rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:1rem; }
+    .form-group:last-child { margin-bottom:0; }
+    .form-group label { font-size:0.8rem; font-weight:600; color:var(--navy); }
+    .form-group label span { color:#dc2626; }
+    .form-group input, .form-group select, .form-group textarea {
+      border:1px solid var(--border); border-radius:9px;
+      padding:0.65rem 0.9rem; font-family:'Inter',sans-serif;
+      font-size:0.88rem; color:var(--navy); background:#fff;
+      outline:none; transition:border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,0.08);
+    }
+    .form-group textarea { resize:vertical; min-height:110px; }
+    .form-group select { appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center; padding-right:32px; cursor:pointer; }
+    .upload-zone { border:2px dashed var(--border); border-radius:10px; padding:1.5rem; text-align:center; cursor:pointer; transition:all 0.2s; background:#fafbff; }
+    .upload-zone:hover { border-color:var(--blue); background:var(--blue-xl); }
+    .upload-zone svg { width:28px; height:28px; fill:none; stroke:var(--slate); stroke-width:1.5; margin:0 auto 8px; display:block; }
+    .upload-zone .upload-text { font-size:0.85rem; font-weight:600; color:var(--navy); margin-bottom:3px; }
+    .upload-zone .upload-sub { font-size:0.75rem; color:var(--slate); }
+    .upload-zone span.blue-link { color:var(--blue); }
+    .checkbox-row { display:flex; align-items:flex-start; gap:10px; }
+    .checkbox-row input { width:16px; height:16px; accent-color:var(--blue); flex-shrink:0; margin-top:2px; cursor:pointer; }
+    .checkbox-row label { font-size:0.82rem; color:var(--slate); cursor:pointer; }
+    .checkbox-row label a { color:var(--blue); text-decoration:none; }
+    .btn-submit { width:100%; padding:0.95rem; background:var(--blue); color:#fff; border:none; border-radius:11px; font-family:'Inter',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:1.25rem; }
+    .btn-submit:hover { background:var(--blue-l); transform:translateY(-1px); box-shadow:0 8px 24px rgba(37,99,235,0.3); }
+    .btn-submit svg { width:16px; height:16px; fill:none; stroke:#fff; stroke-width:2.5; }
+
+    /* ── SIDEBAR ── */
+    .sidebar-col { display:flex; flex-direction:column; gap:1.25rem; position:sticky; top:86px; }
+
+    .side-card { background:#fff; border:1px solid var(--border); border-radius:16px; padding:1.5rem; }
+    .side-card h3 { font-family:'Syne',sans-serif; font-size:0.88rem; font-weight:800; color:var(--navy); margin-bottom:1.1rem; text-transform:uppercase; letter-spacing:0.04em; }
+
+    /* Company card */
+    .co-header { display:flex; gap:12px; align-items:center; margin-bottom:1.1rem; }
+    .co-logo-sm { width:48px; height:48px; border-radius:10px; background:#e8f0fe; color:#1a73e8; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; flex-shrink:0; }
+    .co-name-block strong { display:block; font-size:0.9rem; font-weight:700; color:var(--navy); }
+    .co-name-block span { font-size:0.78rem; color:var(--slate); }
+    .co-stats { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1.1rem; }
+    .co-stat { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.75rem; }
+    .co-stat-val { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:800; color:var(--navy); line-height:1; }
+    .co-stat-lbl { font-size:0.68rem; color:var(--slate); margin-top:2px; }
+    .co-desc { font-size:0.82rem; color:var(--slate); line-height:1.7; margin-bottom:1.1rem; }
+    .btn-view-co { display:block; text-align:center; padding:0.65rem; border:1px solid var(--border); border-radius:9px; color:var(--navy); text-decoration:none; font-size:0.82rem; font-weight:600; transition:all 0.2s; }
+    .btn-view-co:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-xl); }
+
+    /* Job details list */
+    .detail-list { display:flex; flex-direction:column; gap:0.75rem; }
+    .detail-row { display:flex; align-items:flex-start; justify-content:space-between; gap:0.75rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border); font-size:0.82rem; }
+    .detail-row:last-child { border-bottom:none; padding-bottom:0; }
+    .detail-label { color:var(--slate); display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .detail-label svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2; opacity:0.65; }
+    .detail-value { font-weight:600; color:var(--navy); text-align:right; }
+    .detail-value.green { color:var(--green); }
+
+    /* Share */
+    .share-row { display:flex; gap:8px; }
+    .share-btn { flex:1; padding:0.6rem; border:1px solid var(--border); border-radius:9px; background:none; cursor:pointer; font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; color:var(--slate); display:flex; align-items:center; justify-content:center; gap:6px; transition:all 0.2s; }
+    .share-btn svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; }
+    .share-btn:hover { border-color:var(--blue); color:var(--blue); background:var(--blue-xl); }
+    .copy-link { display:flex; gap:6px; margin-top:8px; }
+    .copy-input { flex:1; border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.75rem; font-family:'Inter',sans-serif; font-size:0.75rem; color:var(--slate); background:var(--white); outline:none; }
+    .btn-copy { padding:0.5rem 0.85rem; background:var(--navy); color:#fff; border:none; border-radius:8px; font-family:'Inter',sans-serif; font-size:0.75rem; font-weight:600; cursor:pointer; transition:background 0.2s; white-space:nowrap; }
+    .btn-copy:hover { background:var(--blue); }
+
+    /* Similar jobs */
+    .sim-job { display:flex; gap:10px; align-items:flex-start; padding:0.85rem 0; border-bottom:1px solid var(--border); cursor:pointer; transition:opacity 0.2s; }
+    .sim-job:last-child { border-bottom:none; padding-bottom:0; }
+    .sim-job:hover { opacity:0.75; }
+    .sim-logo { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:0.75rem; flex-shrink:0; }
+    .sl1 { background:#f3e8fd; color:#8b5cf6; } .sl2 { background:#e6f4ea; color:#16a34a; }
+    .sl3 { background:#fff3e0; color:#f59e0b; } .sl4 { background:#fce4ec; color:#e91e63; }
+    .sim-info { flex:1; min-width:0; }
+    .sim-title { font-size:0.82rem; font-weight:700; color:var(--navy); line-height:1.3; margin-bottom:2px; }
+    .sim-company { font-size:0.74rem; color:var(--slate); margin-bottom:4px; }
+    .sim-salary { font-size:0.76rem; font-weight:700; color:var(--blue); }
+
+    /* Quick apply sticky mobile */
+    .sticky-apply { display:none; }
+
+    /* Success modal */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:200; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.25s; backdrop-filter:blur(4px); }
+    .modal-overlay.open { opacity:1; pointer-events:all; }
+    .modal { background:#fff; border-radius:20px; padding:2.5rem; max-width:440px; width:90%; text-align:center; transform:scale(0.9); transition:transform 0.25s; }
+    .modal-overlay.open .modal { transform:scale(1); }
+    .modal-icon { width:64px; height:64px; border-radius:50%; background:#f0fdf4; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; }
+    .modal-icon svg { width:30px; height:30px; fill:none; stroke:#16a34a; stroke-width:2.5; }
+    .modal h3 { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:800; color:var(--navy); margin-bottom:0.6rem; }
+    .modal p { font-size:0.88rem; color:var(--slate); line-height:1.7; margin-bottom:1.5rem; }
+    .modal-actions { display:flex; gap:0.75rem; justify-content:center; }
+    .btn-modal-primary { padding:0.7rem 1.5rem; background:var(--blue); color:#fff; border:none; border-radius:9px; font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:700; cursor:pointer; text-decoration:none; transition:background 0.2s; }
+    .btn-modal-primary:hover { background:var(--blue-l); }
+    .btn-modal-sec { padding:0.7rem 1.5rem; border:1px solid var(--border); border-radius:9px; background:none; font-family:'Inter',sans-serif; font-size:0.88rem; font-weight:600; color:var(--navy); cursor:pointer; transition:all 0.2s; }
+    .btn-modal-sec:hover { border-color:var(--blue); color:var(--blue); }
+
+    /* RESPONSIVE */
+    @media (max-width:1024px) { .page-body { grid-template-columns:1fr; } .sidebar-col { position:static; } .req-grid { grid-template-columns:1fr; } .benefits-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:768px) { .page-body { padding:1.5rem 4% 4rem; } nav .nav-links { display:none; } .job-hero-card { grid-template-columns:1fr; } .jhc-right { align-items:flex-start; } .jhc-actions { flex-direction:row; } .form-row { grid-template-columns:1fr; } .benefits-grid { grid-template-columns:1fr 1fr; } .sticky-apply { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:50; background:#fff; border-top:1px solid var(--border); padding:1rem 5%; gap:0.75rem; box-shadow:0 -4px 20px rgba(0,0,0,0.08); } .sticky-apply .btn-apply-hero { flex:1; padding:0.85rem; } .sticky-apply .btn-save-hero { padding:0.85rem 1rem; } }
+    @media (max-width:480px) { .stat-strip { flex-wrap:wrap; padding:0 1.5rem; } .benefits-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <span>Talent<em>Bridge</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="jobs.html">Find Jobs</a></li>
+    <li><a href="companies.html">Companies</a></li>
+    <li><a href="candidates.html">Candidates</a></li>
+    <li><a href="index.html#how-it-works">How It Works</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-outline-nav">Sign In</a>
+    <a href="register.html" class="btn-primary-nav">Post a Job</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb" style="padding-left:0;max-width:1400px;margin:0 auto;">
+    <a href="index.html">Home</a><span class="sep">›</span>
+    <a href="jobs.html">Browse Jobs</a><span class="sep">›</span>
+    <a href="jobs.html">Design & UX</a><span class="sep">›</span>
+    <span style="color:rgba(255,255,255,0.65)">Senior Product Designer</span>
+  </div>
+
+  <div style="max-width:1400px;margin:0 auto;">
+    <div class="job-hero-card">
+      <div class="jhc-left">
+        <div class="company-logo-lg">G</div>
+        <div class="jhc-info">
+          <div class="jhc-company-row">
+            <span class="jhc-company-name">Google</span>
+            <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="badge-featured">⭐ Featured</span>
+            <span class="badge-new-role">New</span>
+          </div>
+          <div class="jhc-title">Senior Product Designer</div>
+          <div class="jhc-meta-row">
+            <span class="jhc-meta-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><strong>Mountain View, CA</strong> · Remote OK</span>
+            <span class="jhc-meta-item"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+            <span class="jhc-meta-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Posted 2 days ago</span>
+            <span class="jhc-meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>243 applicants</span>
+          </div>
+        </div>
+      </div>
+      <div class="jhc-right">
+        <div class="jhc-salary-block">
+          <div class="jhc-salary">$140k – $180k</div>
+          <div class="jhc-salary-note">Per year · Equity + Full Benefits</div>
+        </div>
+        <div class="jhc-actions">
+          <button class="btn-apply-hero" onclick="scrollToApply()">Apply Now →</button>
+          <button class="btn-save-hero" id="save-btn" onclick="toggleSave()">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Save Job
+          </button>
+        </div>
+        <div class="jhc-deadline">Closes <span>July 15, 2025</span> · 23 days left</div>
+      </div>
+    </div>
+
+    <div class="stat-strip" style="max-width:100%;">
+      <div class="strip-stat">
+        <div class="strip-stat-label">Status</div>
+        <div class="strip-stat-value"><span class="dot dot-green"></span> Actively Hiring</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-stat-label">Experience</div>
+        <div class="strip-stat-value">6 – 10 Years</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-stat-label">Team Size</div>
+        <div class="strip-stat-value">~140,000 Employees</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-stat-label">Industry</div>
+        <div class="strip-stat-value">Technology · SaaS</div>
+      </div>
+      <div class="strip-stat">
+        <div class="strip-stat-label">Response Rate</div>
+        <div class="strip-stat-value"><span class="dot dot-amber"></span> Within 7 Days</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- MAIN COLUMN -->
+  <div class="main-col">
+
+    <!-- Job Description -->
+    <div class="content-card">
+      <h2>
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+        Job Description
+      </h2>
+      <div class="job-description">
+        <p>We're looking for a <strong>Senior Product Designer</strong> to join Google's Core UX team and help shape the future of our flagship consumer products used by over two billion people worldwide. You'll partner closely with PMs, engineers, and researchers to craft experiences that are not only beautiful but deeply functional.</p>
+        <p>This role sits at the intersection of strategic design thinking and pixel-perfect execution. You'll own end-to-end design for a major product surface — from early research and ideation through to polished production handoff — while also mentoring junior designers and contributing to our Design System.</p>
+
+        <h3>What You'll Do</h3>
+        <ul>
+          <li>Lead UX design for a major product surface from discovery through launch, with measurable impact on key engagement metrics.</li>
+          <li>Conduct and synthesize user research to uncover pain points and opportunities, translating insights into clear design direction.</li>
+          <li>Create high-fidelity prototypes, interaction specifications, and design documentation for engineering handoff.</li>
+          <li>Champion accessibility and inclusive design — ensuring all experiences meet WCAG 2.1 AA standards as a minimum.</li>
+          <li>Contribute meaningfully to Google's Material Design System, proposing and iterating on components used across teams.</li>
+          <li>Partner with Data Science to establish measurement frameworks and iterate based on experiment results.</li>
+          <li>Mentor 2–3 mid-level designers, providing structured feedback, career guidance, and growth opportunities.</li>
+          <li>Present design work confidently to senior leadership and cross-functional stakeholders, clearly articulating design rationale.</li>
+        </ul>
+
+        <h3>What Success Looks Like</h3>
+        <ul>
+          <li>Within 30 days: Deep familiarity with our product, team rituals, and design system. You've identified one quick win.</li>
+          <li>Within 90 days: Fully ramped on a product area. Shipped at least one significant feature end-to-end.</li>
+          <li>Within 6 months: Trusted voice in cross-functional planning. Visible contributor to the design system. Positive 360 feedback from team.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="content-card">
+      <h2>
+        <span class="icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        Skills & Technologies
+      </h2>
+      <div class="skills-grid">
+        <span class="skill-chip sc-blue"><span class="level-dot ld-expert"></span>Figma</span>
+        <span class="skill-chip sc-blue"><span class="level-dot ld-expert"></span>Design Systems</span>
+        <span class="skill-chip sc-purple"><span class="level-dot ld-advanced"></span>Prototyping</span>
+        <span class="skill-chip sc-purple"><span class="level-dot ld-advanced"></span>UX Research</span>
+        <span class="skill-chip sc-green"><span class="level-dot ld-advanced"></span>Accessibility (WCAG)</span>
+        <span class="skill-chip sc-blue"><span class="level-dot ld-advanced"></span>Information Architecture</span>
+        <span class="skill-chip sc-gray"><span class="level-dot ld-intermediate"></span>Motion Design</span>
+        <span class="skill-chip sc-gray"><span class="level-dot ld-intermediate"></span>Data Analysis</span>
+        <span class="skill-chip sc-orange"><span class="level-dot ld-intermediate"></span>Design Ops</span>
+        <span class="skill-chip sc-gray">User Testing</span>
+        <span class="skill-chip sc-gray">A/B Experimentation</span>
+        <span class="skill-chip sc-gray">HTML/CSS (awareness)</span>
+      </div>
+      <div style="display:flex;gap:1.5rem;margin-top:1.25rem;font-size:0.75rem;color:var(--slate);">
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;"></span>Expert required</span>
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block;"></span>Advanced preferred</span>
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;"></span>Intermediate nice-to-have</span>
+      </div>
+    </div>
+
+    <!-- Requirements -->
+    <div class="content-card">
+      <h2>
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        Requirements
+      </h2>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-icon ri-blue"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div class="req-text"><strong>6+ Years Experience</strong><span>Product design at a tech company, ideally consumer-facing at scale (10M+ users).</span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon ri-purple"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+          <div class="req-text"><strong>Exceptional Portfolio</strong><span>Demonstrating end-to-end ownership of complex design problems with measurable outcomes.</span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon ri-green"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="req-text"><strong>Cross-functional Experience</strong><span>Proven ability to collaborate with PMs, engineers, researchers, and senior leadership.</span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon ri-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="req-text"><strong>Systems Thinking</strong><span>Experience contributing to or building a design system used by multiple teams.</span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon ri-blue"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="req-text"><strong>Research-Driven</strong><span>Comfortable planning and running generative and evaluative research studies independently.</span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-icon ri-green"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="req-text"><strong>Strong Communication</strong><span>Ability to present and defend design decisions clearly, adapting to both technical and executive audiences.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits -->
+    <div class="content-card">
+      <h2>
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        Compensation & Benefits
+      </h2>
+      <div class="benefits-grid">
+        <div class="benefit-item"><div class="benefit-emoji">💰</div><div class="benefit-name">Competitive Salary</div><div class="benefit-desc">$140k–$180k base + annual bonus</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">📈</div><div class="benefit-name">Equity / RSUs</div><div class="benefit-desc">Significant equity package, 4-year vesting</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">🏥</div><div class="benefit-name">Health Insurance</div><div class="benefit-desc">Medical, dental, and vision for you & family</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">🏖️</div><div class="benefit-name">Unlimited PTO</div><div class="benefit-desc">Flexible time off + 16 company holidays</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">🎓</div><div class="benefit-name">Learning Budget</div><div class="benefit-desc">$3,000/yr for conferences, courses, books</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">🏠</div><div class="benefit-name">Remote Flexibility</div><div class="benefit-desc">2 days in-office per week, rest is flexible</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">🍽️</div><div class="benefit-name">Free Meals</div><div class="benefit-desc">Breakfast, lunch & dinner on-site</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">👶</div><div class="benefit-name">Parental Leave</div><div class="benefit-desc">24 weeks fully paid for all parents</div></div>
+        <div class="benefit-item"><div class="benefit-emoji">💻</div><div class="benefit-name">Home Office</div><div class="benefit-desc">$1,500 setup stipend + MacBook Pro</div></div>
+      </div>
+    </div>
+
+    <!-- Interview Process -->
+    <div class="content-card">
+      <h2>
+        <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        Interview Process
+      </h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="ps-left"><div class="ps-num">1</div><div class="ps-line"></div></div>
+          <div class="ps-content">
+            <div class="ps-title">Application Review</div>
+            <div class="ps-desc">Our recruiting team reviews your portfolio and application. We look for impact, process clarity, and problem-solving approach over visual polish alone.</div>
+            <div class="ps-duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1–3 business days</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-left"><div class="ps-num">2</div><div class="ps-line"></div></div>
+          <div class="ps-content">
+            <div class="ps-title">Recruiter Screen</div>
+            <div class="ps-desc">A 30-minute call with a member of our recruiting team to discuss your background, interest in Google, and answer any initial questions you have about the role.</div>
+            <div class="ps-duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 minutes</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-left"><div class="ps-num">3</div><div class="ps-line"></div></div>
+          <div class="ps-content">
+            <div class="ps-title">Portfolio Deep-Dive</div>
+            <div class="ps-desc">A 60-minute video call with the hiring manager and one senior designer. You'll walk through 2–3 portfolio projects in depth, focusing on your process, tradeoffs, and impact.</div>
+            <div class="ps-duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>60 minutes</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-left"><div class="ps-num">4</div><div class="ps-line"></div></div>
+          <div class="ps-content">
+            <div class="ps-title">Design Challenge</div>
+            <div class="ps-desc">A take-home design exercise (4–6 hours estimated). You'll tackle a realistic product challenge and present your thinking. We value your reasoning process over a polished artifact.</div>
+            <div class="ps-duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4–6 hours · 1 week to complete</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-left"><div class="ps-num">5</div><div class="ps-line"></div></div>
+          <div class="ps-content">
+            <div class="ps-title">Final Loop (Virtual On-site)</div>
+            <div class="ps-desc">Four 45-minute interviews covering: design craft, cross-functional collaboration, leadership & mentorship, and a presentation of your take-home challenge to a panel of 5 designers.</div>
+            <div class="ps-duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>~3.5 hours total</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apply Form -->
+    <div class="apply-section" id="apply-form">
+      <h2>Apply for This Role</h2>
+      <p class="apply-sub">All fields marked with <span style="color:#dc2626">*</span> are required. Your information is kept private and only shared with Google's hiring team.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span>*</span></label>
+          <input type="text" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label>Last Name <span>*</span></label>
+          <input type="text" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address <span>*</span></label>
+          <input type="email" placeholder="jane@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+1 (555) 000-0000" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Current Job Title <span>*</span></label>
+          <input type="text" placeholder="Product Designer @ Acme Corp" />
+        </div>
+        <div class="form-group">
+          <label>Years of Experience <span>*</span></label>
+          <select>
+            <option value="">Select range</option>
+            <option>0–2 years</option>
+            <option>3–5 years</option>
+            <option selected>6–10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>LinkedIn Profile URL</label>
+        <input type="url" placeholder="https://linkedin.com/in/yourprofile" />
+      </div>
+      <div class="form-group">
+        <label>Portfolio / Website <span>*</span></label>
+        <input type="url" placeholder="https://yourportfolio.com" />
+      </div>
+      <div class="form-group">
+        <label>Resume / CV <span>*</span></label>
+        <div class="upload-zone" onclick="this.querySelector('input').click()">
+          <input type="file" accept=".pdf,.doc,.docx" style="display:none" onchange="handleFile(this)" />
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="upload-text"><span class="blue-link">Click to upload</span> or drag & drop</div>
+          <div class="upload-sub" id="upload-status">PDF, DOC, DOCX · Max 10MB</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Cover Letter / Message</label>
+        <textarea placeholder="Tell the team why you're excited about this role and what you'd bring to it…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Desired Salary (Annual)</label>
+        <select>
+          <option value="">Prefer not to say</option>
+          <option>$100k – $120k</option>
+          <option>$120k – $140k</option>
+          <option selected>$140k – $160k</option>
+          <option>$160k – $180k</option>
+          <option>$180k+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="checkbox-row">
+          <input type="checkbox" id="consent" />
+          <label for="consent">I agree to TalentBridge's <a href="#">Privacy Policy</a> and consent to my application being shared with Google's hiring team.</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="checkbox-row">
+          <input type="checkbox" id="alerts" checked />
+          <label for="alerts">Notify me about similar roles matching my profile.</label>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="submitApplication()">
+        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Submit Application
+      </button>
+    </div>
+
+  </div><!-- /main-col -->
+
+  <!-- SIDEBAR COLUMN -->
+  <div class="sidebar-col">
+
+    <!-- Company Card -->
+    <div class="side-card">
+      <h3>About the Company</h3>
+      <div class="co-header">
+        <div class="co-logo-sm">G</div>
+        <div class="co-name-block">
+          <strong>Google LLC</strong>
+          <span>Technology · Mountain View, CA</span>
+        </div>
+      </div>
+      <div class="co-stats">
+        <div class="co-stat"><div class="co-stat-val">140K+</div><div class="co-stat-lbl">Employees</div></div>
+        <div class="co-stat"><div class="co-stat-val">$280B</div><div class="co-stat-lbl">Revenue</div></div>
+        <div class="co-stat"><div class="co-stat-val">1998</div><div class="co-stat-lbl">Founded</div></div>
+        <div class="co-stat"><div class="co-stat-val">4.6 ★</div><div class="co-stat-lbl">Glassdoor</div></div>
+      </div>
+      <p class="co-desc">Google's mission is to organize the world's information and make it universally accessible and useful. We build products used by billions of people every day — Search, Gmail, Maps, YouTube, and more.</p>
+      <a href="google-jobs.html" class="btn-view-co">View Company Profile →</a>
+    </div>
+
+    <!-- Job Details -->
+    <div class="side-card">
+      <h3>Job Details</h3>
+      <div class="detail-list">
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Job Type</span>
+          <span class="detail-value">Full-time</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Location</span>
+          <span class="detail-value">Mountain View, CA</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Work Mode</span>
+          <span class="detail-value green">Hybrid (Remote OK)</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Salary</span>
+          <span class="detail-value">$140k – $180k/yr</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Experience</span>
+          <span class="detail-value">6 – 10 Years</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>Education</span>
+          <span class="detail-value">B.S. / Portfolio</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Posted</span>
+          <span class="detail-value">June 20, 2025</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Deadline</span>
+          <span class="detail-value" style="color:#dc2626;">July 15, 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Share -->
+    <div class="side-card">
+      <h3>Share This Job</h3>
+      <div class="share-row">
+        <button class="share-btn" onclick="shareJob('linkedin')">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </button>
+        <button class="share-btn" onclick="shareJob('twitter')">
+          <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          Twitter
+        </button>
+        <button class="share-btn" onclick="shareJob('email')">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </button>
+      </div>
+      <div class="copy-link">
+        <input type="text" class="copy-input" id="job-url" value="talentbridge.io/jobs/google-senior-product-designer" readonly />
+        <button class="btn-copy" onclick="copyLink()">Copy</button>
+      </div>
+    </div>
+
+    <!-- Similar Jobs -->
+    <div class="side-card">
+      <h3>Similar Jobs</h3>
+      <a href="job-detail.html" class="sim-job" style="display:flex;text-decoration:none;">
+        <div class="sim-logo sl1">Fb</div>
+        <div class="sim-info">
+          <div class="sim-title">Staff Product Designer</div>
+          <div class="sim-company">Meta · Menlo Park</div>
+          <div class="sim-salary">$150k – $210k/yr</div>
+        </div>
+      </a>
+      <a href="job-detail.html" class="sim-job" style="display:flex;text-decoration:none;">
+        <div class="sim-logo sl2">Sh</div>
+        <div class="sim-info">
+          <div class="sim-title">Lead UX Designer — Commerce</div>
+          <div class="sim-company">Shopify · Remote</div>
+          <div class="sim-salary">$130k – $165k/yr</div>
+        </div>
+      </a>
+      <a href="job-detail.html" class="sim-job" style="display:flex;text-decoration:none;">
+        <div class="sim-logo sl3">Ub</div>
+        <div class="sim-info">
+          <div class="sim-title">Senior Product Designer</div>
+          <div class="sim-company">Uber · San Francisco</div>
+          <div class="sim-salary">$135k – $170k/yr</div>
+        </div>
+      </a>
+      <a href="job-detail.html" class="sim-job" style="display:flex;text-decoration:none;">
+        <div class="sim-logo sl4">Sl</div>
+        <div class="sim-info">
+          <div class="sim-title">Design Systems Lead</div>
+          <div class="sim-company">Slack (Salesforce) · Remote</div>
+          <div class="sim-salary">$140k – $175k/yr</div>
+        </div>
+      </a>
+    </div>
+
+  </div><!-- /sidebar-col -->
+
+</div><!-- /page-body -->
+
+<!-- Mobile sticky apply bar -->
+<div class="sticky-apply">
+  <button class="btn-apply-hero" onclick="scrollToApply()">Apply Now</button>
+  <button class="btn-save-hero" onclick="toggleSave()">
+    <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    Save
+  </button>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="success-modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <h3>Application Submitted! 🎉</h3>
+    <p>Your application for <strong>Senior Product Designer at Google</strong> has been received. The hiring team typically responds within 7 business days. We'll notify you by email.</p>
+    <div class="modal-actions">
+      <a href="jobs.html" class="btn-modal-primary">Browse More Jobs</a>
+      <button class="btn-modal-sec" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Save toggle */
+  let saved = false;
+  function toggleSave() {
+    saved = !saved;
+    const btn = document.getElementById('save-btn');
+    if (btn) {
+      btn.classList.toggle('saved', saved);
+      btn.innerHTML = saved
+        ? `<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Saved!`
+        : `<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save Job`;
+    }
+  }
+
+  /* Scroll to apply form */
+  function scrollToApply() {
+    document.getElementById('apply-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.querySelector('#apply-form input').focus(), 600);
+  }
+
+  /* Submit application */
+  function submitApplication() {
+    const consent = document.getElementById('consent');
+    if (!consent.checked) {
+      consent.style.outline = '2px solid #dc2626';
+      consent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => consent.style.outline = '', 2000);
+      return;
+    }
+    document.getElementById('success-modal').classList.add('open');
+  }
+
+  /* Close modal */
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('success-modal')) {
+      document.getElementById('success-modal').classList.remove('open');
+    }
+  }
+
+  /* File upload */
+  function handleFile(input) {
+    if (input.files.length) {
+      const name = input.files[0].name;
+      const size = (input.files[0].size / 1024 / 1024).toFixed(1);
+      document.getElementById('upload-status').innerHTML =
+        `<strong style="color:var(--green)">✓ ${name}</strong> (${size} MB) — <span style="color:var(--blue);cursor:pointer">Change file</span>`;
+    }
+  }
+
+  /* Share */
+  function shareJob(platform) {
+    const url = encodeURIComponent('https://talentbridge.io/jobs/google-senior-product-designer');
+    const title = encodeURIComponent('Senior Product Designer @ Google — $140k–$180k');
+    const links = {
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+      twitter: `https://twitter.com/intent/tweet?text=${title}&url=${url}`,
+      email: `mailto:?subject=${title}&body=Check out this job: ${url}`
+    };
+    window.open(links[platform], '_blank');
+  }
+
+  /* Copy link */
+  function copyLink() {
+    const input = document.getElementById('job-url');
+    input.select();
+    document.execCommand('copy');
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = 'Copied!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.style.background = ''; }, 2000);
+  }
+
+  /* Nav shadow */
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 10 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+  });
+
+  /* ESC to close modal */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>

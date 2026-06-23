@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentBridge · Sign up / Sign in</title>
+  <!-- fonts + same style as index -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── reset & variables (identical to index) ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0A0F2C;
+      --navy2:  #111827;
+      --blue:   #2563EB;
+      --blue-l: #3B82F6;
+      --blue-xl:#EFF6FF;
+      --amber:  #F59E0B;
+      --amber-l:#FEF3C7;
+      --white:  #F8FAFF;
+      --slate:  #64748B;
+      --slate-l:#CBD5E1;
+      --border: #E2E8F0;
+      --card:   #FFFFFF;
+      --r:      12px;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── reuse nav from index ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,15,44,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .logo-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .nav-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.25rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span em { color: var(--amber); font-style: normal; }
+    .nav-cta {
+      display: flex; gap: 0.75rem; align-items: center;
+    }
+    .btn-outline-nav {
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-outline-nav:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+    .btn-primary-nav {
+      padding: 0.45rem 1.25rem;
+      background: var(--blue);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary-nav:hover { background: var(--blue-l); transform: translateY(-1px); }
+
+    /* ── auth page wrapper ── */
+    .auth-page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 5% 60px;
+      background: var(--white);
+      min-height: 100vh;
+    }
+
+    .auth-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(10,15,44,0.08);
+      border: 1px solid var(--border);
+      padding: 2.8rem 2.8rem 3rem;
+      max-width: 460px;
+      width: 100%;
+      transition: box-shadow 0.3s;
+    }
+    .auth-card:hover {
+      box-shadow: 0 30px 70px rgba(10,15,44,0.10);
+    }
+    .auth-card h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .auth-card .sub {
+      color: var(--slate);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.2rem;
+    }
+    .auth-card .sub a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .auth-card .sub a:hover { text-decoration: underline; }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--white);
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+    .form-row .form-group { flex: 1; }
+
+    .auth-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--blue);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.5rem;
+    }
+    .auth-btn:hover {
+      background: var(--blue-l);
+      transform: translateY(-2px);
+    }
+    .auth-btn:active { transform: scale(0.98); }
+
+    .auth-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 1.5rem 0;
+      color: var(--slate);
+      font-size: 0.8rem;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .social-login {
+      display: flex; gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      flex: 1;
+      min-width: 100px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: border 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-xl);
+    }
+    .social-btn svg { width: 18px; height: 18px; }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--slate);
+    }
+    .auth-switch a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .auth-switch a:hover { text-decoration: underline; }
+
+    /* ── popup / modal (for "Post a Job" etc) ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10,15,44,0.6);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 2rem 2.2rem 2.2rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      animation: modalFade 0.25s ease;
+      position: relative;
+    }
+    @keyframes modalFade {
+      0% { opacity: 0; transform: scale(0.96) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .modal-box .modal-sub {
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--slate);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--navy); }
+
+    .modal-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--blue);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.25rem;
+    }
+    .modal-btn:hover { background: var(--blue-l); }
+
+    /* ── footer from index (compact) ── */
+    footer {
+      background: var(--navy2);
+      color: rgba(255,255,255,0.6);
+      padding: 30px 5% 20px;
+      margin-top: auto;
+    }
+    .footer-bottom {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom-links {
+      display: flex; gap: 1.5rem;
+    }
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ── responsive ── */
+    @media (max-width: 600px) {
+      .auth-card { padding: 2rem 1.5rem; }
+      .form-row { flex-direction: column; gap: 0; }
+      .social-btn { min-width: 80px; }
+      .modal-box { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ─── NAV (same as index) ─── -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span>Talent<em>Bridge</em></span>
+    </a>
+    <div class="nav-cta">
+      <a href="#" class="btn-outline-nav" id="navSignIn">Sign In</a>
+      <a href="#" class="btn-primary-nav" id="navPostJob">Post a Job</a>
+    </div>
+  </nav>
+
+  <!-- ─── AUTH PAGE ─── (register.html & login.html share same layout, toggle via JS) -->
+  <main class="auth-page">
+    <div class="auth-card" id="authCard">
+      <!-- dynamic content injected by JS -->
+    </div>
+  </main>
+
+  <!-- ─── MODAL (popup for "Post a Job" / other actions) ─── -->
+  <div class="modal-overlay" id="jobModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h2>🚀 Post a Job</h2>
+      <p class="modal-sub">Reach thousands of qualified candidates in minutes.</p>
+      <form id="modalJobForm">
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" placeholder="e.g. Senior Product Designer" required />
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Your company name" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" placeholder="City or Remote" />
+          </div>
+          <div class="form-group">
+            <label>Salary (range)</label>
+            <input type="text" placeholder="$120k – $160k" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email for applications</label>
+          <input type="email" placeholder="careers@company.com" required />
+        </div>
+        <button type="submit" class="modal-btn">Publish Job →</button>
+      </form>
+      <p style="font-size:0.75rem;color:var(--slate);margin-top:1rem;text-align:center;">By posting, you agree to our terms. Your job will be reviewed.</p>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-bottom">
+      <p>© 2025 TalentBridge, Inc. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- determine which page we are on ----------
+      const path = window.location.pathname;
+      const isRegister = path.includes('register.html') || path.includes('register');
+      const isLogin = path.includes('login.html') || path.includes('login');
+
+      // ---------- render auth card ----------
+      const card = document.getElementById('authCard');
+      function renderAuth(mode) {
+        if (mode === 'register') {
+          card.innerHTML = `
+            <h1>Create account</h1>
+            <div class="sub">Join TalentBridge and start your journey. <a href="login.html">Sign in</a></div>
+
+            <form id="registerForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First name</label>
+                  <input type="text" placeholder="Alex" required />
+                </div>
+                <div class="form-group">
+                  <label>Last name</label>
+                  <input type="text" placeholder="Rivera" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email address</label>
+                <input type="email" placeholder="alex@example.com" required />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Min 8 characters" required minlength="8" />
+              </div>
+              <div class="form-group">
+                <label>Role</label>
+                <select style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;background:var(--white);">
+                  <option value="candidate">Candidate — looking for a job</option>
+                  <option value="employer">Employer — hiring talent</option>
+                </select>
+              </div>
+              <button type="submit" class="auth-btn">Create account →</button>
+            </form>
+
+            <div class="auth-divider">or continue with</div>
+            <div class="social-login">
+              <a href="#" class="social-btn" data-provider="google">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+              </a>
+              <a href="#" class="social-btn" data-provider="linkedin">
+                <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+            <div class="auth-switch">
+              Already have an account? <a href="login.html">Sign in</a>
+            </div>
+          `;
+        } else { // login
+          card.innerHTML = `
+            <h1>Welcome back</h1>
+            <div class="sub">Sign in to your TalentBridge account. <a href="register.html">Create account</a></div>
+
+            <form id="loginForm">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required />
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-bottom:0.5rem;">
+                <a href="#" style="font-size:0.8rem;color:var(--blue);text-decoration:none;">Forgot password?</a>
+              </div>
+              <button type="submit" class="auth-btn">Sign in →</button>
+            </form>
+
+            <div class="auth-divider">or continue with</div>
+            <div class="social-login">
+              <a href="#" class="social-btn" data-provider="google">
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+              </a>
+              <a href="#" class="social-btn" data-provider="linkedin">
+                <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+            <div class="auth-switch">
+              Don't have an account? <a href="register.html">Sign up</a>
+            </div>
+          `;
+        }
+
+        // ----- attach form submit handlers (popup alerts) -----
+        const form = card.querySelector('form');
+        if (form) {
+          form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const mode = isRegister ? 'register' : 'login';
+            const msg = mode === 'register'
+              ? '🎉 Account created! (demo) Redirecting to dashboard…'
+              : '🔐 Signed in! (demo) Redirecting to dashboard…';
+            alert(msg);
+            // simulate redirect
+            window.location.href = 'index.html';
+          });
+        }
+
+        // social buttons: demo alert
+        card.querySelectorAll('.social-btn').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const provider = this.dataset.provider || 'social';
+            alert(`🔑 ${provider.charAt(0).toUpperCase()+provider.slice(1)} authentication (demo).`);
+          });
+        });
+      }
+
+      // render based on page
+      if (isRegister) renderAuth('register');
+      else if (isLogin) renderAuth('login');
+      else {
+        // fallback: if someone opens this file directly without register/login in url, show login
+        renderAuth('login');
+      }
+
+      // ---------- NAV BUTTONS: popup for "Post a Job" + "Sign In" ----------
+      const modal = document.getElementById('jobModal');
+      const modalClose = document.getElementById('modalClose');
+
+      // post a job button
+      document.getElementById('navPostJob').addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.classList.add('active');
+      });
+
+      // sign in button → if we are on login page, just scroll to card, else redirect
+      document.getElementById('navSignIn').addEventListener('click', function(e) {
+        e.preventDefault();
+        if (isLogin) {
+          document.querySelector('.auth-card').scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.location.href = 'login.html';
+        }
+      });
+
+      // close modal
+      modalClose.addEventListener('click', () => modal.classList.remove('active'));
+      modal.addEventListener('click', function(e) {
+        if (e.target === this) modal.classList.remove('active');
+      });
+
+      // modal form submit
+      document.getElementById('modalJobForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('✅ Job posted successfully! (demo)');
+        modal.classList.remove('active');
+        this.reset();
+      });
+
+      // also make any "Post a Job" link inside nav work
+      // and any other buttons with class .btn-primary-nav etc
+
+    })();
+  </script>
+
+</body>
+</html>

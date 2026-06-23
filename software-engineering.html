@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Software Engineering · TalentBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── reset & variables (identical to index) ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0A0F2C;
+      --navy2:  #111827;
+      --blue:   #2563EB;
+      --blue-l: #3B82F6;
+      --blue-xl:#EFF6FF;
+      --amber:  #F59E0B;
+      --amber-l:#FEF3C7;
+      --white:  #F8FAFF;
+      --slate:  #64748B;
+      --slate-l:#CBD5E1;
+      --border: #E2E8F0;
+      --card:   #FFFFFF;
+      --r:      12px;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── reuse nav from index ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,15,44,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .logo-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .nav-logo span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.25rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span em { color: var(--amber); font-style: normal; }
+    .nav-cta {
+      display: flex; gap: 0.75rem; align-items: center;
+    }
+    .btn-outline-nav {
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-outline-nav:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+    .btn-primary-nav {
+      padding: 0.45rem 1.25rem;
+      background: var(--blue);
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary-nav:hover { background: var(--blue-l); transform: translateY(-1px); }
+
+    /* ── category hero ── */
+    .category-hero {
+      background: var(--navy);
+      padding: 120px 5% 60px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .category-hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+      top: -150px; right: -100px;
+      pointer-events: none;
+    }
+    .category-hero .inner {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .category-hero .breadcrumb {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .category-hero .breadcrumb a {
+      color: var(--blue-l);
+      text-decoration: none;
+    }
+    .category-hero .breadcrumb a:hover { text-decoration: underline; }
+    .category-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .category-hero h1 span { color: var(--amber); }
+    .category-hero p {
+      color: rgba(255,255,255,0.6);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin-bottom: 1.5rem;
+    }
+    .category-stats {
+      display: flex; gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .category-stats .stat {
+      display: flex; align-items: baseline;
+      gap: 6px;
+    }
+    .category-stats .stat strong {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .category-stats .stat span {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── job listings ── */
+    .listings-section {
+      padding: 60px 5%;
+      background: var(--white);
+      flex: 1;
+    }
+    .listings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .listings-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+    .listings-header .filter-group {
+      display: flex; gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .job-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+      cursor: default;
+    }
+    .job-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.09);
+      transform: translateY(-3px);
+      border-color: var(--blue);
+    }
+    .job-card-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .jc-logo {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .jc-l1 { background: #e8f0fe; color: #1a73e8; }
+    .jc-l2 { background: #fce8e6; color: #ea4335; }
+    .jc-l3 { background: #f3e8fd; color: #8b5cf6; }
+    .jc-l4 { background: #e6f4ea; color: #16a34a; }
+    .jc-l5 { background: #fff3e0; color: #f59e0b; }
+    .jc-l6 { background: #fce4ec; color: #e91e63; }
+    .jc-save {
+      width: 34px; height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+      flex-shrink: 0;
+    }
+    .jc-save:hover { border-color: var(--blue); background: var(--blue-xl); }
+    .jc-save svg { width: 15px; height: 15px; stroke: var(--slate); }
+    .jc-save:hover svg { stroke: var(--blue); }
+    .jc-company {
+      font-size: 0.8rem;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .jc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+    .jc-meta {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .jc-meta-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+    .jc-meta-item svg { width: 13px; height: 13px; opacity: 0.65; }
+    .jc-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 1.1rem;
+    }
+    .jc-tag {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .jc-tag.blue { background: var(--blue-xl); color: var(--blue); }
+    .jc-tag.gray { background: #f1f5f9; color: var(--slate); }
+    .jc-tag.green { background: #f0fdf4; color: #16a34a; }
+    .jc-tag.purple { background: #f5f3ff; color: #7c3aed; }
+    .jc-footer {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .jc-salary {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .jc-salary small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 400;
+      color: var(--slate);
+    }
+    .btn-apply {
+      padding: 7px 18px;
+      background: var(--navy);
+      color: #fff;
+      border: none; border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-apply:hover { background: var(--blue); }
+
+    /* ── modal (post a job) ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10,15,44,0.6);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 2rem 2.2rem 2.2rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.2);
+      animation: modalFade 0.25s ease;
+      position: relative;
+    }
+    @keyframes modalFade {
+      0% { opacity: 0; transform: scale(0.96) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .modal-box .modal-sub {
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--slate);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--navy); }
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      background: var(--white);
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .modal-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--blue);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.25rem;
+    }
+    .modal-btn:hover { background: var(--blue-l); }
+
+    /* ── footer ── */
+    footer {
+      background: var(--navy2);
+      color: rgba(255,255,255,0.6);
+      padding: 30px 5% 20px;
+      margin-top: auto;
+    }
+    .footer-bottom {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom-links {
+      display: flex; gap: 1.5rem;
+    }
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 600px) {
+      .jobs-grid { grid-template-columns: 1fr; }
+      .category-hero { padding-top: 100px; }
+      .listings-header { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ─── NAV ─── -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span>Talent<em>Bridge</em></span>
+    </a>
+    <div class="nav-cta">
+      <a href="login.html" class="btn-outline-nav" id="navSignIn">Sign In</a>
+      <a href="#" class="btn-primary-nav" id="navPostJob">Post a Job</a>
+    </div>
+  </nav>
+
+  <!-- ─── CATEGORY HERO ─── -->
+  <section class="category-hero">
+    <div class="inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> / <a href="index.html#categories">Categories</a> / <span style="color:rgba(255,255,255,0.6);">Software Engineering</span>
+      </div>
+      <h1>💻 Software <span>Engineering</span></h1>
+      <p>Build the future. Explore top roles in full-stack, backend, frontend, mobile, and systems engineering.</p>
+      <div class="category-stats">
+        <div class="stat"><strong>8,240+</strong> <span>open roles</span></div>
+        <div class="stat"><strong>2,100+</strong> <span>companies hiring</span></div>
+        <div class="stat"><strong>$135k</strong> <span>average salary</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── JOB LISTINGS ─── -->
+  <section class="listings-section">
+    <div class="listings-header">
+      <h2>Featured Engineering Jobs</h2>
+      <div class="filter-group">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Remote</button>
+        <button class="filter-btn">Full-time</button>
+        <button class="filter-btn">Contract</button>
+      </div>
+    </div>
+
+    <div class="jobs-grid">
+      <!-- Card 1 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l1">G</div>
+            <div>
+              <div class="jc-company">Google · Mountain View</div>
+              <h3 class="jc-title">Senior Software Engineer, Infrastructure</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 days ago</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">C++</span>
+          <span class="jc-tag blue">Distributed Systems</span>
+          <span class="jc-tag purple">Kubernetes</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$160k – $210k <small>/yr</small></div>
+          <button class="btn-apply apply-btn">Apply Now</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l2">Sp</div>
+            <div>
+              <div class="jc-company">Spotify · New York (Remote)</div>
+              <h3 class="jc-title">Backend Engineer — Platform</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1 day ago</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">Golang</span>
+          <span class="jc-tag blue">Kubernetes</span>
+          <span class="jc-tag gray">AWS</span>
+          <span class="jc-tag green">Remote</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$120k – $160k <small>/yr</small></div>
+          <button class="btn-apply apply-btn">Apply Now</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l3">St</div>
+            <div>
+              <div class="jc-company">Stripe · San Francisco</div>
+              <h3 class="jc-title">Full Stack Engineer, Payments</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 days ago</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">React</span>
+          <span class="jc-tag blue">Node.js</span>
+          <span class="jc-tag purple">TypeScript</span>
+          <span class="jc-tag gray">SQL</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$130k – $170k <small>/yr</small></div>
+          <button class="btn-apply apply-btn">Apply Now</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l4">Nb</div>
+            <div>
+              <div class="jc-company">Notion · Remote</div>
+              <h3 class="jc-title">Frontend Engineer — Design Systems</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Today</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">React</span>
+          <span class="jc-tag blue">CSS</span>
+          <span class="jc-tag purple">Storybook</span>
+          <span class="jc-tag green">Remote</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$110k – $150k <small>/yr</small></div>
+          <button class="btn-apply apply-btn">Apply Now</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l5">Ab</div>
+            <div>
+              <div class="jc-company">Airbnb · Seattle</div>
+              <h3 class="jc-title">Data Engineer — Analytics</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>4 days ago</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">Python</span>
+          <span class="jc-tag blue">SQL</span>
+          <span class="jc-tag gray">dbt</span>
+          <span class="jc-tag purple">Airflow</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$125k – $160k <small>/yr</small></div>
+          <button class="btn-apply apply-btn">Apply Now</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="job-card">
+        <div class="job-card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="jc-logo jc-l6">Li</div>
+            <div>
+              <div class="jc-company">Linear · Remote</div>
+              <h3 class="jc-title">Mobile Engineer (React Native)</h3>
+            </div>
+          </div>
+          <button class="jc-save" title="Save job">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="jc-meta">
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Full-time</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 days ago</span>
+          <span class="jc-meta-item"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Remote</span>
+        </div>
+        <div class="jc-tags">
+          <span class="jc-tag blue">React Native</span>
+          <span class="jc-tag blue">TypeScript</span>
+          <span class="jc-tag purple">iOS/Android</span>
+          <span class="jc-tag green">Remote</span>
+        </div>
+        <div class="jc-footer">
+          <div class="jc-salary">$115k – $145k <small>/yr</small></div>
+          <button class="btn-apply apply-btn">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MODAL (Post a Job) ─── -->
+  <div class="modal-overlay" id="jobModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <h2>🚀 Post a Job</h2>
+      <p class="modal-sub">Reach thousands of qualified candidates in minutes.</p>
+      <form id="modalJobForm">
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" placeholder="e.g. Senior Software Engineer" required />
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Your company name" required />
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" placeholder="City or Remote" />
+        </div>
+        <div class="form-group">
+          <label>Salary (range)</label>
+          <input type="text" placeholder="$120k – $160k" />
+        </div>
+        <div class="form-group">
+          <label>Email for applications</label>
+          <input type="email" placeholder="careers@company.com" required />
+        </div>
+        <button type="submit" class="modal-btn">Publish Job →</button>
+      </form>
+      <p style="font-size:0.75rem;color:var(--slate);margin-top:1rem;text-align:center;">By posting, you agree to our terms. Your job will be reviewed.</p>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-bottom">
+      <p>© 2025 TalentBridge, Inc. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- FILTER BUTTONS ----------
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          // demo filter alert
+          alert(`🔍 Filter: "${this.textContent.trim()}" (demo)`);
+        });
+      });
+
+      // ---------- SAVE JOB TOGGLE ----------
+      document.querySelectorAll('.jc-save').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const svg = this.querySelector('svg');
+          const saved = this.dataset.saved === 'true';
+          this.dataset.saved = !saved;
+          svg.style.fill = !saved ? '#2563EB' : 'none';
+          svg.style.stroke = !saved ? '#2563EB' : 'currentColor';
+        });
+      });
+
+      // ---------- APPLY BUTTONS (popup) ----------
+      document.querySelectorAll('.apply-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          alert('✅ Application submitted! (demo)');
+        });
+      });
+
+      // ---------- MODAL (Post a Job) ----------
+      const modal = document.getElementById('jobModal');
+      const modalClose = document.getElementById('modalClose');
+
+      document.getElementById('navPostJob').addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.classList.add('active');
+      });
+
+      modalClose.addEventListener('click', () => modal.classList.remove('active'));
+      modal.addEventListener('click', function(e) {
+        if (e.target === this) modal.classList.remove('active');
+      });
+
+      document.getElementById('modalJobForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('✅ Job posted successfully! (demo)');
+        modal.classList.remove('active');
+        this.reset();
+      });
+
+      // ---------- SIGN IN NAV ----------
+      document.getElementById('navSignIn').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.location.href = 'login.html';
+      });
+
+    })();
+  </script>
+</body>
+</html>
